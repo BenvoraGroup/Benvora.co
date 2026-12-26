@@ -1,0 +1,25 @@
+Cookie Policy
+Transparent explanation of how Benvora Groups Pvt Ltd utilizes technical session tokens, local storage, and minimal browser cookies.
+
+Effective Date: January 1, 2026 | Last Updated: March 2026
+1. What Are Cookies?
+Cookies are compact text files stored on your computer or mobile device by a web server. They allow web applications to maintain state, verify security integrity, and remember temporary preferences during your browsing session.
+
+2. How Benvora Uses Cookies
+Benvora strictly limits cookie usage to technical and functional necessities. We do not use third-party tracking pixels, advertising retargeting cookies, or behavioral profiling trackers:
+
+Strictly Necessary Cookies: Essential for server routing, edge caching, and protection against Cross-Site Request Forgery (CSRF).
+Interactive & Performance State: Local browser storage used to maintain client preferences, animation frames, and active filter selections across user interactions.
+Telemetry & Uptime: Aggregated, privacy-preserving latency metrics required to monitor system health and global content delivery network (CDN) performance.
+3. Managing and Disabling Cookies
+You can configure your browser to block, reject, or alert you about cookies. Because our site relies only on essential and functional cookies, our informational pages remain fully accessible even if cookies are disabled in your browser settings.
+
+4. Updates to this Policy
+We may update this Cookie Policy from time to time to reflect operational, legal, or technical changes. The updated version will always be indicated by the "Last Updated" date at the top of this page.
+
+5. Inquiries
+If you have questions regarding our use of cookies or local storage, please reach out to:
+
+Benvora Groups Pvt Ltd
+Email: hello@benvora.co.in
+Website: https://www.benvora.co.in

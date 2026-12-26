@@ -1,0 +1,32 @@
+Privacy Policy
+How Benvora Groups Pvt Ltd collects, uses, and safeguards client information, application telemetry, and digital interactions.
+
+Effective Date: January 1, 2026 | Last Updated: March 2026
+1. Overview and Scope
+Benvora Groups Pvt Ltd ("Benvora", "we", "our", or "us") is committed to protecting your privacy and ensuring transparent information practices. This Privacy Policy outlines the types of information we collect through our website (https://www.benvora.co.in), enterprise software platforms, and proprietary client intake channels, and how that information is maintained.
+
+2. Information We Collect
+We collect only the information necessary to provide software engineering services, assess project feasibility, and support client platform operations:
+
+Direct Consultation Details: Name, professional email address, company name, project requirements, budget parameters, and timeline expectations submitted via our project intake form.
+Career Applications: Name, contact details, resume, portfolio URLs, and technical background provided when applying for engineering or design positions.
+Technical & Telemetry Data: Standard server logs, IP addresses, browser types, and anonymous interaction analytics necessary to ensure uptime, security, and performance.
+3. Purpose of Processing
+We use collected information solely to:
+
+Evaluate and respond to engineering consultation requests and project inquiries.
+Deliver custom software development, cloud infrastructure architecture, and technical consulting.
+Recruit and evaluate prospective engineering team members.
+Protect our website and systems against cyber threats, automated abuse, and denial-of-service attempts.
+4. Data Protection and Sovereignty
+At Benvora, data sovereignty is a core engineering principle. We do not sell, rent, monetize, or trade client data to any third parties or advertising networks. All technical specifications, client code repositories, and architectural documentation remain strictly confidential under Non-Disclosure Agreements (NDAs).
+
+5. Security Measures
+We implement industry-standard cryptographic protocols, including TLS 1.3 encryption in transit, strict content security headers, and principle-of-least-privilege access controls to protect all data stored within our infrastructure.
+
+6. Contact Information
+For inquiries, data access requests, or privacy concerns, please contact our data governance team directly at:
+
+Benvora Groups Pvt Ltd
+Email: hello@benvora.co.in
+Website: https://www.benvora.co.in

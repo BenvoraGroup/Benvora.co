@@ -1,0 +1,28 @@
+Terms and Conditions
+The contractual standards and legal framework governing website access, service delivery, and engineering engagements with Benvora Groups Pvt Ltd.
+
+Effective Date: January 1, 2026 | Last Updated: March 2026
+1. Acceptance of Terms
+By browsing this website (https://www.benvora.co.in), accessing public materials, or initiating an enquiry through our intake portals, you agree to be bound by these Terms and Conditions and all applicable laws and regulations. If you do not agree with any of these terms, you are prohibited from using this site.
+
+2. Intellectual Property and Code Sovereignty
+Unless otherwise agreed upon in a Master Services Agreement (MSA) or Statement of Work (SOW):
+
+Benvora Website Content: All branding, design systems, illustrations, trademarks, and documentation on this website are the proprietary property of Benvora Groups Pvt Ltd.
+Client Deliverables & Sovereignty: For custom engineering contracts, upon final settlement of invoices, all bespoke source code, database architectures, and production pipelines transfer 100% to the client with zero vendor lock-in.
+Proprietary Products: Products owned by Benvora Groups Pvt Ltd, including the KAATY Campus Dining Platform, remain the exclusive intellectual property of Benvora Groups Pvt Ltd.
+3. Software Engineering Engagements
+All formal consulting, architectural audits, and custom software development agreements are governed by distinct Statements of Work detailing milestones, deliverables, payment terms, and confidentiality. Project intake submissions through build.html serve as preliminary consultations and do not constitute a binding development contract until signed by authorized representatives of both parties.
+
+4. Disclaimers and Limitation of Liability
+Materials and simulation metrics displayed on this website are provided on an "as is" basis for demonstration and architectural illustration. While we strive for absolute accuracy in technical documentation, Benvora Groups Pvt Ltd makes no warranties regarding uninterrupted website access or instantaneous response times.
+
+5. Governing Law
+These Terms and Conditions shall be governed by and construed in accordance with the laws of India, without regard to conflict of law principles. Any legal disputes arising in connection with this site shall be subject to the exclusive jurisdiction of the competent courts in India.
+
+6. Contact and Inquiries
+For legal questions regarding these terms, contact:
+
+Benvora Groups Pvt Ltd
+Email: hello@benvora.co.in
+Website: https://www.benvora.co.in

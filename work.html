@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2b1230">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible&amp;family=Newsreader&amp;display=swap">
+  <title>Work | Benvora</title>
+  <link rel="icon" href="/mark.png">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/scroll.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/" aria-label="Benvora home">
+      <img src="/mark.png" alt="">
+      <span><img src="/wordmark.png" alt=""></span>
+    </a>
+    <nav aria-label="Main"><a href="/work" aria-current="page">Work</a><a href="/about">About</a><a href="/contact">Let's talk <span aria-hidden="true">&#8599;</span></a></nav>
+  </header>
+  <main class="page portfolio">
+<section class="feature">
+<div><span class="label">Work &nbsp; / &nbsp; A product of our own</span>
+<h1>Kaaty<span>.</span></h1>
+<p>From the lunch rush to a single pickup number.</p>
+<a class="detail" href="https://www.kaaty.co.in/" target="_blank" rel="noopener">Explore Kaaty &#8599;</a></div>
+<div class="kitchen-devices">
+        <img class="pos" src="/vendor/kaaty-pos.png" width="1472" height="887" alt="Kaaty POS showing active orders and menu items">
+        <img class="kds" src="/vendor/kaaty-kds.png" width="1397" height="916" alt="Kaaty kitchen display showing incoming orders">
+      </div></section>
+<section class="summary">
+<dl class="results" aria-label="Kaaty in operation">
+<div><dt>Students served</dt><dd>2,000+</dd></div>
+<div><dt>System uptime</dt><dd>99.9%</dd></div>
+<div><dt>Platform availability</dt><dd>24/7</dd></div>
+<div><dt>Queue management</dt><dd>Real-time</dd></div>
+</dl>
+<div class="chapter split"><h2>The lunch rush<span>.</span></h2><div>
+<p>At peak hours, tickets piled up in campus dining halls. Orders were missed, and students waited near the counter so they could hear their number.</p>
+<p>Kaaty connects the student, the counter and the kitchen. The same order has to make sense to a student buying one meal and a cook juggling a queue.</p></div></div></section>
+<section class="chapter"><span class="label">01 &nbsp; / &nbsp; Student app</span>
+<h2>Lunch without the guessing<span>.</span></h2>
+<div class="phones"><figure><img loading="lazy" src="/vendor/menu.png" alt="Kaaty mobile app, Browse the menu"><figcaption>Browse the menu</figcaption></figure><figure><img loading="lazy" src="/vendor/item.png" alt="Kaaty mobile app, Choose a meal"><figcaption>Choose a meal</figcaption></figure><figure><img loading="lazy" src="/vendor/payment.png" alt="Kaaty mobile app, Review payment"><figcaption>Review payment</figcaption></figure><figure><img loading="lazy" src="/vendor/token.png" alt="Kaaty mobile app, Track the order"><figcaption>Track the order</figcaption></figure></div>
+</section>
+<section class="chapter"><span class="label">02 &nbsp; / &nbsp; Operations</span><h2>The kitchen gets it<span>.</span></h2>
+<div class="operations"><figure><div class="order-detail"><img src="/vendor/kaaty-pos.png" alt="Active Orders showing tickets 1058 and 1057 preparing and 1056 ready"></div><figcaption>At the counter</figcaption><p>Ticket #1056 is ready while #1057 and #1058 are still being prepared. Staff can look up a token or filter the queue before handing over a meal.</p></figure>
+<figure><img src="/vendor/kaaty-kds.png" alt="Kitchen display with individual order cards"><figcaption>At the pass</figcaption><p>Each ticket groups the items to prepare. Kitchen staff update the order as it moves toward pickup.</p></figure></div></section>
+<section class="chapter"><span class="label">03 &nbsp; / &nbsp; System architecture</span>
+<h2>One order, three views<span>.</span></h2>
+<ol class="flow"><li>Student app<small>Checkout</small></li><li>Order queue<small>Ticket distribution</small></li><li>Kitchen display<small>Preparation</small></li><li>Student token<small>Ready for pickup</small></li></ol>
+<div class="steps"><div><h3>Concurrent checkouts</h3><p>When several students check out together, each order needs its own identity. The ticket number connects a student to the right order, even when meals finish out of sequence.</p></div>
+<div><h3>Queue distribution</h3><p>New orders enter the kitchen queue. The counter needs a searchable list, while the kitchen needs the items grouped by ticket. Both views follow the same order.</p></div>
+<div><h3>Live status</h3><p>WebSocket connections carry order events to connected screens. When the kitchen marks a ticket ready, the student can see the change without refreshing the app.</p></div></div></section>
+<section class="chapter split"><div><span class="label">04 &nbsp; / &nbsp; Outcome</span><h2>Your food's ready<span>.</span></h2>
+<p>A digital token replaces the paper ticket. Students can wait away from the counter and show the number when they collect their food.</p>
+</div>
+<img class="pickup-phone" src="/vendor/token.png" alt="Kaaty phone screen showing the pickup token and order details"></section>
+
+<section class="final" aria-labelledby="question">
+      <h2 id="question">What should<br>we build next<span class="question" aria-label="?"><svg viewBox="0 0 42 70" aria-hidden="true"><path fill="currentColor" d="M17 51C17 35 31 32 31 16Q31 3 19 3C11 3 9 9 10 14C11 22 0 22 1 14Q3 0 21 0Q41 0 41 16C41 33 21 33 20 51Z"/></svg><i id="destination"></i></span></h2>
+
+      <div class="actions">
+        <a href="/contact">Start a conversation <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Have something complicated?</p>
+    <a class="address" href="mailto:hello@benvora.com"><span>hello@benvora.com</span>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42 41 7M7 7h34v34" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+    </a>
+    <div class="footer-columns">
+      <nav aria-label="Pages">
+        <h2>Pages</h2>
+        <a href="/">Home</a><a href="/work">Work</a><a href="/about">About</a><a href="/contact">Contact</a>
+      </nav>
+      <nav aria-label="Follow">
+        <h2>Follow</h2>
+        <a href="https://www.linkedin.com/company/benvora-groups-pvt-ltd/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.instagram.com/benvoragroup/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
+    </div>
+    <svg class="footer-wordmark" viewBox="0 0 1000 228" role="img" aria-label="Benvora.">
+      <text x="0" y="194" textLength="994" lengthAdjust="spacingAndGlyphs">Benvora.</text>
+    </svg>
+    <div class="footer-legal">
+      <small>&copy; <span data-year>2026</span> Benvora Groups Pvt Ltd. All rights reserved.</small>
+      <nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a></nav>
+    </div>
+  </footer>
+</body></html>

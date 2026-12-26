@@ -521,12 +521,12 @@ form label {margin-bottom:1.15em}
   position:relative;z-index:6;scroll-snap-align:end;scroll-snap-stop:always;
   padding:min(4.5svh,3.8vw,88px) 5vw max(min(2.5svh,24px),env(safe-area-inset-bottom));
   border-radius:clamp(28px,4vw,86px) clamp(28px,4vw,86px) 0 0;
-  background:var(--coral);color:var(--paper)
+  background:#17081C;color:#EEE8F4
 }
 .site-footer p {font-size:clamp(17px,min(1.55vw,2.7svh),28px)}
 .site-footer a {display:inline-flex;align-items:center;min-height:44px;color:inherit;padding:0;text-underline-offset:.16em}
-.site-footer a:is(:hover,:focus-visible):not(.address) {text-decoration:underline}
-.site-footer .address {gap:.26em;margin-top:.11em;font:400 min(8vw,12svh)/1.12 var(--serif);letter-spacing:-.055em;white-space:nowrap}
+.site-footer a:is(:hover,:focus-visible):not(.address) {color:var(--coral);text-decoration:underline}
+.site-footer .address {gap:.26em;margin-top:.11em;font:400 min(6.6vw,9svh)/1.12 var(--serif);letter-spacing:-.055em;white-space:nowrap}
 .site-footer .address svg {width:.65em;height:.65em;flex:none}
 .site-footer .address:is(:hover,:focus-visible) span {text-decoration:underline;text-decoration-thickness:.035em;text-underline-offset:.09em}
 @media(prefers-reduced-motion:no-preference){
@@ -537,7 +537,7 @@ form label {margin-bottom:1.15em}
 .footer-columns nav {flex-direction:column;align-items:flex-start;justify-content:start;gap:0}
 .footer-columns h2 {font:600 clamp(16px,1.2vw,22px)/1.4 "Atkinson Hyperlegible",Arial,sans-serif;letter-spacing:0;margin-bottom:.4em}
 .footer-columns nav a {font-size:clamp(18px,min(1.55vw,2.7svh),28px)}
-.footer-wordmark {display:block;width:min(92%,133svh);margin-inline:auto;fill:currentColor;font:400 267px var(--serif);letter-spacing:-.055em}
+.footer-wordmark {display:block;width:100%;height:min(20.52vw,30svh);fill:#4A2A55;font:400 267px var(--serif);letter-spacing:-.055em}
 .footer-legal {display:flex;align-items:center;justify-content:space-between;gap:1em;font-size:16px}
 .footer-legal small {font-size:inherit}
 .footer-legal nav {gap:clamp(20px,3vw,54px)}
@@ -554,7 +554,7 @@ form label {margin-bottom:1.15em}
 /* Keep the complete panel in view without clipping text or reducing tap targets. */
 @media(max-height:700px){
  .footer-columns {width:100%;grid-template-columns:repeat(2,minmax(0,1fr));margin:1.5svh 0}
- .footer-wordmark {width:min(92%,100svh);margin-bottom:0}
+ .footer-wordmark {height:min(20.52vw,22svh);margin-bottom:0}
  .site-footer {padding-top:3svh}
  .site-footer .address {font-size:min(8vw,10svh)}
 }
@@ -565,5 +565,35 @@ form label {margin-bottom:1.15em}
  .footer-columns h2 {min-width:65px;margin:0}
  .footer-legal {flex-direction:row;align-items:center;gap:8px}
  .footer-legal nav {gap:12px}
- .footer-wordmark {width:83svh}
+ .footer-wordmark {height:19svh}
+}
+
+/* Keep the scene palette independent of the closing typography. */
+.footer-wordmark {position:relative}
+.footer-wordmark svg {width:95%;height:100%;display:block}
+.footer-wordmark::after {content:"";position:absolute;left:96%;bottom:14%;width:min(3.2vw,4svh);aspect-ratio:1;border-radius:50%;background:var(--coral)}
+.portfolio .final {min-height:70svh;display:grid;align-content:center}
+.about .about-close h2 {font-size:clamp(54px,10vw,170px)}
+
+
+:is(.final,.about-close) .actions a {
+ display:inline-flex;align-items:center;gap:.65em;
+ background:var(--coral);color:var(--paper);font-weight:600;
+ font-size:clamp(18px,2vw,34px);line-height:1.2;padding:1em 1.55em
+}
+:is(.final,.about-close) .actions a:hover {box-shadow:0 0 0 3px var(--ink)}
+#support .hero-contact {font-size:clamp(17px,1.58vw,28px);padding:.9em 1.35em}
+@media(max-width:600px){
+ .site-footer .address {font-size:8vw}
+ .footer-columns {grid-template-columns:1fr}
+ :is(.final,.about-close) .actions a {padding:1em 1.15em;font-size:clamp(17px,4.9vw,22px)}
+}
+@media(max-height:700px) and (max-width:559px){
+ .footer-columns {gap:4px;margin:4px 0}
+ .footer-columns h2 {margin:0}
+ .site-footer {padding-block:10px}
+ .footer-legal {gap:0}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #support .hero-contact {font-size:15px}
 }

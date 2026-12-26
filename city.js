@@ -2,12 +2,12 @@ import * as T from './vendor/three.module.min.js'
 
 const { sin, cos, PI } = Math
 const tau = PI * 2
-const chalk = 0xffede5, blush = 0xeecfce, clay = 0xc3a3b0, lilac = 0xe6dcec
-const shadow = 0x916e81, coral = 0xff554b, brass = 0xe29477
+const chalk = 0xF3EBDD, blush = 0xE8D6B8, clay = 0xC9A46A, lilac = 0xF4E6CD
+const shadow = 0x441A28, coral = 0xFF5A45, brass = 0xC9A46A
 
 export function createCity(scene, renderer, low = false) {
   const size = low ? 1024 : 2048
-  const sun = new T.DirectionalLight(0xffebdf, 2.02)
+  const sun = new T.DirectionalLight(0xFFF5E8, 2.02)
   sun.position.set(6, 9, -5)
   sun.castShadow = true
   Object.assign(sun.shadow.camera, { left:-11, right:11, bottom:-11, top:11, near:.1, far:30 })
@@ -16,9 +16,9 @@ export function createCity(scene, renderer, low = false) {
   sun.shadow.normalBias = .018
   sun.shadow.bias = -.00018
   sun.shadow.radius = 3
-  const edge = new T.DirectionalLight(0xffc7cf, .45)
+  const edge = new T.DirectionalLight(0xFFE6C4, .45)
   edge.position.set(-6, 4, -5)
-  scene.add(sun, edge, new T.HemisphereLight(0xf8eaff, 0x803b69, 1.51))
+  scene.add(sun, edge, new T.HemisphereLight(0xFFF0DF, 0x59192E, 1.51))
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = T.PCFShadowMap
   renderer.shadowMap.autoUpdate = false
@@ -107,7 +107,7 @@ export function createCity(scene, renderer, low = false) {
   const shadeGeo = new T.PlaneGeometry()
   shadeGeo.rotateX(-PI/2)
   const shadeMat = new T.MeshBasicMaterial({map:texture,transparent:true,opacity:.48,depthWrite:false})
-  const shade=(g,x,y,z,w,d)=>part(g,shadeGeo,0x451128,x,y+.007,z,w,1,d)
+  const shade=(g,x,y,z,w,d)=>part(g,shadeGeo,0x16070F,x,y+.007,z,w,1,d)
   disc(model,shadow,0,-.55,0,9.79,.19)
   disc(model,coral,0,-.31,0,10,.39)
   disc(model,blush,0,-.084,0,9.94,.168)
@@ -392,7 +392,7 @@ export function createCity(scene, renderer, low = false) {
     scene.add(mesh)
     if(!items[0].route && geo!==tree)moving.push([mesh,items])
   }
-  const dim=new T.Color(0x63445f),accent=new T.Color(0xff584c)
+  const dim=new T.Color(0x472033),accent=new T.Color(0xFF5A45)
   let previous=-2
   return {
     update(t,selected=-1,hover=-1){

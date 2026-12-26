@@ -20,10 +20,10 @@ try{
  images.push('<img src="data:image/png;base64,'+data.toString('base64')+'">')
  const a=p.locator('footer nav a').first()
  await a.hover()
- assert.equal(await a.evaluate(el=>getComputedStyle(el).color),'rgb(255, 107, 107)')
- assert.equal(await p.locator('.footer-wordmark').evaluate(el=>getComputedStyle(el,'::after').backgroundColor),'rgb(255, 107, 107)')
+ assert.equal(await a.evaluate(el=>getComputedStyle(el).color),'rgb(255, 90, 69)')
+ assert.equal(await p.locator('.footer-wordmark').evaluate(el=>getComputedStyle(el,'::after').backgroundColor),'rgb(255, 90, 69)')
  }
- await grid.setContent('<style>body{height:fit-content;display:flex;margin:0;background:#17081c;align-items:start}img{width:33.333%;filter:blur(2.4px)}</style>'+images.join(''))
+ await grid.setContent('<style>body{height:fit-content;display:flex;margin:0;background:#0B0307;align-items:start}img{width:33.333%;filter:blur(2.4px)}</style>'+images.join(''))
  await grid.locator('body').screenshot({path:'review/blur-'+width+'.jpg'})
  await p.close();await grid.close()
  }

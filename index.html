@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2b1230">
+  <meta name="theme-color" content="#16070F">
   <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible&amp;family=Newsreader&amp;display=swap">
   <title>Benvora &#8212; The Full Stop</title>
   <link rel="icon" href="/mark.png">
@@ -131,4 +131,15 @@
       <nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a></nav>
     </div>
   </footer>
-</body></html>
+<script>
+ // Only swap foreground colours while the header is over the light section.
+ const masthead=document.querySelector('header'), proof=document.querySelector('#work')
+ function syncHeaderColour(){
+   const bounds=proof.getBoundingClientRect(), nav=masthead.getBoundingClientRect()
+   const centre=(nav.top+nav.bottom)/2
+   masthead.classList.toggle('on-ivory',bounds.top<=centre&&bounds.bottom>centre)
+ }
+ addEventListener('scroll',syncHeaderColour,{passive:true})
+ addEventListener('resize',syncHeaderColour)
+ syncHeaderColour()
+</script></body></html>

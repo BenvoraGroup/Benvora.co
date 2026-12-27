@@ -37,7 +37,7 @@ function measure() {
   const box = headline.getBoundingClientRect()
   headline.style.transformOrigin = (start.x-box.left)+'px '+(start.y-box.top+get("scene").getBoundingClientRect().top)+'px'
   width = document.documentElement.clientWidth
-  height = innerHeight
+  height = matchMedia('(pointer:coarse) and (max-width:1024px)').matches ? get('scene').clientHeight : innerHeight
   mobile = portrait.matches
   dirty = false
 }

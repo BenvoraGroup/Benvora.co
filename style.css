@@ -656,3 +656,9 @@ li button::before {color:var(--ink);opacity:1}
 #services button[data-index="-1"],#services li button:is(:hover,[aria-pressed=true]) {color:var(--ink)}
 #services li button[aria-pressed=true]::after {background:var(--coral)}
 form button:hover {color:#0F3436}
+
+/* Keep snap targets aligned with the stage as mobile browser controls retract. */
+@media (pointer:coarse) and (max-width:1024px) {
+  #scene {height:100svh}
+  .stops {bottom:100svh}
+}

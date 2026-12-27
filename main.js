@@ -10,11 +10,25 @@ const low=innerWidth<810 || navigator.hardwareConcurrency<=4
 let renderer,city,ratio=Math.min(devicePixelRatio,low?1.2:1.55)
 let selected=-1,hover=-1,elapsed=0,last=0,slow=0,dirty=true
 const journey=document.querySelector(".journey")
-const extent=()=>Math.max(1,journey.offsetHeight-innerHeight)
+// Use the sticky stage as the shared coordinate system while phone chrome moves.
+const mobileStage=matchMedia('(pointer:coarse) and (max-width:1024px)')
+const stage=document.getElementById('scene')
+let stageHeight=stage.clientHeight
+const viewHeight=()=>mobileStage.matches?stageHeight:innerHeight
+const extent=()=>Math.max(1,journey.offsetHeight-viewHeight())
 const progress=()=>T.MathUtils.clamp(scrollY/extent(),0,1)
 let p=progress()
+let bufferWidth,bufferHeight,bufferRatio
 function resize(){
-  renderer?.setDrawingBufferSize(document.documentElement.clientWidth,innerHeight,ratio)
+  stageHeight=stage.clientHeight
+  const width=document.documentElement.clientWidth,height=viewHeight()
+  // Reassigning canvas dimensions clears WebGL even when the size is unchanged.
+  if(!mobileStage.matches||width!==bufferWidth||height!==bufferHeight||ratio!==bufferRatio){
+    renderer?.setDrawingBufferSize(width,height,ratio)
+    bufferWidth=width
+    bufferHeight=height
+    bufferRatio=ratio
+  }
   dirty=true
 }
 function fallback(){
@@ -49,8 +63,8 @@ for(const button of controls){
 const ray=new T.Raycaster(),plane=new T.Plane(new T.Vector3(0,1,0),-1)
 const hit=new T.Vector3(),pointer=new T.Vector2()
 function pick(event){
-  if(!renderer||p*.64<.515||scrollY>extent()+innerHeight||event.target.closest('button,a,#services,header'))return -1
-  pointer.set(event.clientX/document.documentElement.clientWidth*2-1,1-event.clientY/innerHeight*2)
+  if(!renderer||p*.64<.515||scrollY>extent()+viewHeight()||event.target.closest('button,a,#services,header'))return -1
+  pointer.set(event.clientX/document.documentElement.clientWidth*2-1,1-event.clientY/viewHeight()*2)
   ray.setFromCamera(pointer,camera)
   if(!ray.ray.intersectPlane(plane,hit))return -1
   const radius=Math.hypot(hit.x,hit.z)
@@ -73,14 +87,14 @@ document.body.append(cursor)
 let previous=-1
 function handoff(quiet){
   const distance=scrollY-extent()
-  const u=quiet||distance<=1?0:distance>=innerHeight-1?1:distance/innerHeight
+  const u=quiet||distance<=1?0:distance>=viewHeight()-1?1:distance/viewHeight()
   if(previous===u&&(u===0||u===1))return
   previous=u
   const portrait=matchMedia('(max-width:800px) and (orientation:portrait)').matches
-  const x=innerWidth*(portrait ? .5:.693),y=innerHeight*(portrait ? .267:.502)
+  const x=innerWidth*(portrait ? .5:.693),y=viewHeight()*(portrait ? .267:.502)
   const shrink=T.MathUtils.smoothstep(u,0,.47)
   // Offset the departing section so the shrinking city stays clear of navigation.
-  const drop=innerHeight*u*(portrait ? .93:.62)
+  const drop=viewHeight()*u*(portrait ? .93:.62)
   canvas.style.transformOrigin=x+'px '+y+'px'
   canvas.style.transform='translateY('+drop+'px) scale('+(1-.96*shrink)+')'
   const active=u>0&&u<1
@@ -91,7 +105,7 @@ function handoff(quiet){
   const rect=landing.getBoundingClientRect()
   const t=T.MathUtils.smoothstep(u,.38,.95)
   const left=T.MathUtils.lerp(x,rect.x+rect.width/2,t)
-  const top=T.MathUtils.lerp(y-innerHeight*u+drop,rect.y+rect.height/2,t)
+  const top=T.MathUtils.lerp(y-viewHeight()*u+drop,rect.y+rect.height/2,t)
   cursor.style.transform='translate('+left+'px,'+top+'px) translate(-50%,-50%) scale('+T.MathUtils.lerp(1.7,rect.width/20,t)+')'
   cursor.style.opacity=T.MathUtils.smoothstep(u,.21,.38)
 }
@@ -103,7 +117,7 @@ function tick(now){
   last=now
   const goal=progress(),quiet=reduce.matches||!renderer
   handoff(quiet)
-  if(!dirty&&goal===p&&(quiet||p<.09||scrollY>extent()+innerHeight))return
+  if(!dirty&&goal===p&&(quiet||p<.09||scrollY>extent()+viewHeight()))return
   dirty=false
   p=quiet||Math.abs(goal-p)<.00015?goal:T.MathUtils.lerp(p,goal,1-Math.exp(-dt*(goal>p&&p<.68?3.5:17)))
   // Choose only on entry so an explicit Overview selection stays open.

@@ -183,9 +183,32 @@ $('preview').onclick=()=>{
   if(!$('cover').hidden){const img=$('cover').cloneNode();img.removeAttribute('id');img.alt=data.alt;reading.append(img)}
   for(const p of data.paragraphs)reading.append(element('p',p))
 }
+function approveMissingCover(hasImage){
+  const dialog=$('coverWarning')
+  $('warningTitle').textContent=hasImage?'Publish without an image description?':'Publish without a cover image?'
+  $('warningText').textContent=hasImage
+    ?'A description helps readers who use screen readers understand your image.'
+    :'A cover image helps your article stand out. You can publish now and add one later.'
+  // Reset approval so Escape never reuses a previous decision.
+  dialog.returnValue=''
+  $('editCover').onclick=()=>dialog.close('edit')
+  $('approveCover').onclick=()=>dialog.close('publish')
+  return new Promise(resolve=>{
+    dialog.addEventListener('close',()=>resolve(dialog.returnValue==='publish'),{once:true})
+    dialog.showModal()
+  })
+}
 async function save(mode){
   const data=article(),slug=fields.slug.value
   const file=$('file').files[0]
+  const hasImage=Boolean(file||data.image||data.coverId)
+  const confirmMissingCover=mode==='publish'&&(!hasImage||!data.alt)
+  if(confirmMissingCover){
+    if(!data.summary||!data.author||!data.date||!data.paragraphs.length)
+      throw Error('Add the summary, author, date and article body before publishing.')
+    $('message').textContent=''
+    if(!await approveMissingCover(hasImage))return
+  }
   form.querySelector('fieldset').disabled=true
   try{
     if(file&&mode!=='unpublish'){
@@ -196,7 +219,7 @@ async function save(mode){
       delete data.image
       $('file').value=''
     }
-    const result=await api('save',{mode,slug,revision:current.revision,data})
+    const result=await api('save',{mode,slug,revision:current.revision,data,...(confirmMissingCover?{confirmMissingCover}: {})})
     current.revision=result.revision
     fields.slug.readOnly=true
     if(mode!=='draft')current.published=mode==='publish'

@@ -24,8 +24,8 @@ export const changeStatus=internalMutation({
 })
 
 export const save=internalMutation({
-  args:{slug:v.string(),revision:v.number(),mode:v.union(v.literal('draft'),v.literal('publish'),v.literal('unpublish')),data:v.object(fields)},
-  handler:async({db},{slug,revision,mode,data})=>{
+  args:{confirmMissingCover:v.optional(v.boolean()),slug:v.string(),revision:v.number(),mode:v.union(v.literal('draft'),v.literal('publish'),v.literal('unpublish')),data:v.object(fields)},
+  handler:async({db},{slug,revision,mode,data,confirmMissingCover})=>{
     if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)||slug.length>120)return {error:'Use a short URL with letters, digits and hyphens.'}
     const row=await db.query('articles').withIndex('by_slug',q=>q.eq('slug',slug)).unique()
     if((row?(row.revision??0):-1)!==revision)return {error:'That URL already exists or another edit was saved. Reopen the current article.'}
@@ -39,8 +39,11 @@ export const save=internalMutation({
       return {error:'Check the title, summary and article length.'}
     if(data.image&&!/^\/vendor\/[\w.-]+$/.test(data.image))return {error:'Choose a local cover or upload an image.'}
     if(mode==='publish'&&(!data.summary.trim()||!data.author.trim()||!data.paragraphs.some(p=>p.trim())||
-      !Number.isFinite(Date.parse(data.date))||!(data.image||data.coverId)||!data.alt?.trim()))
-      return {error:'Add the summary, author, date, body, cover and image description before publishing.'}
+      !Number.isFinite(Date.parse(data.date))))
+      return {error:'Add the summary, author, date and article body before publishing.'}
+    // Require explicit approval for this publication only, never store it on the article.
+    if(mode==='publish'&&!confirmMissingCover&&(!(data.image||data.coverId)||!data.alt?.trim()))
+      return {error:'Confirm publication without a cover or image description.'}
     // A draft never replaces an existing public snapshot until Publish is chosen.
     if(row&&mode==='draft')await db.patch('articles',row._id,{draft:data,revision:next})
     else {

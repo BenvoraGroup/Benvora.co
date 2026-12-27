@@ -45,3 +45,6 @@ article .cover {margin:4vw auto}
 .cover[src$="logo_long.PNG"] {background:#09090b}
 
 .journal .entry span,.journal h1 span,.journal .entry:hover h2 {color:var(--coral)}
+
+.journal-feature.text-only{grid-template-columns:minmax(0,1fr) auto}
+.journal article>div:first-child+.prose{margin-top:2rem}

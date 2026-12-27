@@ -32,3 +32,9 @@ fieldset{border:0;padding:0;min-width:0;margin:0}
 #message:not(:empty),#discard{background:#412331;position:sticky;bottom:0;padding:14px;border-radius:10px}
 #discard{top:0;z-index:2}
 @media(max-width:600px){.pair{grid-template-columns:1fr}header{gap:6px}nav{gap:3px}nav button{font-size:15px}#login{margin-top:8vh}button{font-size:15px}}
+
+#coverWarning{width:min(440px,90vw);padding:24px;background:#28121c;color:#fff1ed;border:1px solid #70404d;border-radius:16px}
+#coverWarning::backdrop{background:#10070bc9}
+#coverWarning h2{font-size:24px;margin:0}
+#coverWarning p{margin:16px 0 24px;line-height:1.5}
+#coverWarning .bar{display:flex;flex-wrap:wrap;gap:10px;margin:0}

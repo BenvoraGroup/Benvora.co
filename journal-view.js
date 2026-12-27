@@ -1,7 +1,7 @@
 export const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function cover(item){
   if(item.image)return `<img class="cover" alt="${escape(item.alt || '')}" src="${escape(item.image)}">`
-  return `<div class="cover placeholder"><small>${escape(item.label)} &middot; Image placeholder</small></div>`
+  return ''
 }
 function meta(a){
   return `<small>${escape(a.label)} &middot; ${escape(a.category)}</small>`
@@ -10,7 +10,7 @@ function byline(a){
   return `<div class="byline">${escape(a.author || 'Benvora')} &nbsp;&middot;&nbsp; ${escape(a.date)}</div>`
 }
 function row(a,featured=false){
-  return `<a class="entry ${featured?'journal-feature':''}" href="/journal/${escape(a.slug)}">
+  return `<a class="entry ${featured?(a.image?'journal-feature':'journal-feature text-only'):''}" href="/journal/${escape(a.slug)}">
     ${featured?cover(a):meta(a)}
     <div>${featured?'<small>Featured &nbsp; / &nbsp; </small>'+meta(a):''}
     <h2>${escape(a.title)}</h2><p>${escape(a.summary)}</p>${byline(a)}</div>

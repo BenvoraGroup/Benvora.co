@@ -30,6 +30,11 @@
 <article id="reading" hidden></article>
 <div class="bar"><button type="submit" value="draft">Save draft</button><button type="submit" value="publish" class="primary">Publish</button><button type="button" id="unpublish">Unpublish</button></div>
 </fieldset></form></section>
+<dialog id="coverWarning" aria-labelledby="warningTitle" aria-describedby="warningText">
+<h2 id="warningTitle"></h2><p id="warningText"></p>
+<div class="bar"><button id="editCover" type="button" autofocus>Keep editing</button>
+<button id="approveCover" type="button" class="primary">Publish anyway</button></div>
+</dialog>
 <div id="discard" hidden>Leave without saving? <button id="stay">Keep editing</button> <button id="leave">Discard edits</button></div>
 <p id="message" role="status"></p>
 </main></body></html>

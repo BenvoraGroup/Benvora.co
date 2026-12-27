@@ -1,1 +1,11 @@
 pages-site/
+
+node_modules/
+.env*
+.convex/
+
+/dist/
+/review/*.jpg
+/review/*.png
+/review/*.txt
+/review/test-inbox-*/

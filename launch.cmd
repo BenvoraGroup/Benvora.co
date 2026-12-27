@@ -1,6 +1,5 @@
 @echo off
 cd /d "%~dp0"
-start "" http://127.0.0.1:5208/
-node serve.mjs
+node --env-file=.env.local --watch serve.mjs --launch
 pause
 

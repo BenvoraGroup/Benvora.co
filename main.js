@@ -64,7 +64,7 @@ addEventListener('click',e=>{
   const index=pick(e)
   if(index>=0)choose(index)
 })
-// Match the camera centre while the city contracts into the product punctuation.
+// Match the camera centre while the city contracts into the next heading’s full stop.
 const landing=document.querySelector('#proofDot')
 const cursor=document.createElement('i')
 cursor.className='handoff'

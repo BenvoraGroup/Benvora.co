@@ -1,0 +1,47 @@
+.company header {position:static;margin:3vh var(--edge)}
+main.journal {position:static;overflow:visible;height:auto;width:90%;max-width:1500px;margin:8vh auto 12vh;overflow-wrap:anywhere}
+.journal .notice,.journal small {color:var(--ink);font-size:16px}
+.notice {display:block;margin-bottom:1.4rem}
+.mast,.prompt,.entry {display:grid;align-items:center;gap:4vw}
+.mast,.prompt {grid-template-columns:1fr auto;margin-bottom:4vw}
+.mast p {max-width:29ch}
+.mast h1 {font-size:clamp(76px,12vw,200px)}
+.journal h1 span,.entry span,.entry:hover h2,.back:hover {color:var(--ink)}
+.entry {grid-template-columns:23% 1fr auto;border-top:1px solid #648481;padding:3vw 0}
+.entry span {font-size:1.6em}
+.entry h2,.prose h2 {font-size:clamp(34px,3.4vw,62px);line-height:1.08;margin-bottom:.25em}
+.byline {margin-top:1.3em;font-size:16px;opacity:.75}
+.journal-feature {grid-template-columns:46% 1fr auto}
+.cover {width:100%;display:block;background:#0F3436;color:var(--ink);aspect-ratio:16/9;object-fit:contain}
+.journal-feature h2,.prompt h2 {font-size:clamp(44px,5.3vw,100px);margin-top:.28em}
+.journal article {max-width:1050px;margin:5vw auto 8vw}
+.journal article h1 {font-size:clamp(58px,8vw,130px);margin-top:.2em}
+article .cover {margin:4vw auto}
+.prose {max-width:63ch;margin:auto;font-size:clamp(20px,1.6vw,26px);line-height:1.65}
+.prose p+p {margin-top:1em}
+.prose h2 {margin-top:1.3em}
+.journal .label {font-size:34px;margin-bottom:1em}
+.prompt {padding-top:5vw;border-top:1px solid #648481}
+.prompt a {background:var(--coral);color:#0F3436;padding:.8em 1.5em;border-radius:3em;justify-self:start}
+.prompt a:hover {background:var(--ink)}
+@media(max-width:760px){
+  .company header .brand span {display:none}
+  .company header nav {gap:3vw}
+  .company header nav a {font-size:14px}
+  .mast,.prompt {grid-template-columns:1fr;margin-bottom:2rem}
+  .entry {grid-template-columns:1fr auto;padding:2rem 0}
+  .entry>small,.journal-feature .cover {grid-column:1/-1}
+  .journal article {margin:3rem auto}
+  article .cover {margin:2rem auto}
+  .byline {font-size:14px}
+}
+
+.journal .placeholder {display:grid;place-items:center;text-align:center;padding:1rem;border:1px dashed #648481}
+.journal .placeholder small {color:var(--ink);opacity:.75}
+.journal article h1 {font-size:clamp(40px,6.3vw,96px);line-height:1.03;text-wrap:balance}
+.journal .journal-feature h2 {font-size:clamp(34px,3.7vw,68px)}
+
+.cover[src$="Kaaty_News_Logo.jpg"] {background:white}
+.cover[src$="logo_long.PNG"] {background:#09090b}
+
+.journal .entry span,.journal h1 span,.journal .entry:hover h2 {color:var(--coral)}

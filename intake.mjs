@@ -1,3 +1,4 @@
+import {saveEnquiry} from './backend.mjs'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {randomUUID} from 'node:crypto'
 import {join} from 'node:path'
@@ -6,6 +7,7 @@ import {homedir} from 'node:os'
 // Keep private submissions out of the public build and the synced project tree.
 export const inbox=process.env.BENVORA_INBOX || join(homedir(),'.benvora','inbox')
 export async function deliver(data,folder=inbox,key=process.env.RESEND_API_KEY){
+  if(process.env.BENVORA_INTAKE==='convex')return saveEnquiry(data)
   const id=randomUUID()
   if(key){
     const result=await fetch('https://api.resend.com/emails',{
@@ -56,6 +58,11 @@ export async function intake(req,res,send=deliver){
   }catch{return reply(400,'Check your name, email and project details.')}
   try{
     await send(data)
+    const destination=process.env.BENVORA_INTAKE==='convex'?'Convex':process.env.RESEND_API_KEY?'Email':'Local file'
+    console.info('[Enquiry] '+destination+' confirmed at '+new Date().toISOString())
+    if(destination==='Local file')return reply(201,'Saved on this computer only. Convex is disconnected.')
     return reply(201,'Thank you. Your enquiry has been received.')
-  }catch{return reply(503,'We could not confirm delivery. Please try again or email hello@benvora.com.')}
+  }catch(error){
+    console.error('[Enquiry] Delivery unconfirmed',error.cause?.code||error.code||'Check backend configuration')
+    return reply(503,'We could not confirm delivery. Please try again or email hello@benvora.com.')}
 }

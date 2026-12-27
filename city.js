@@ -2,12 +2,12 @@ import * as T from './vendor/three.module.min.js'
 
 const { sin, cos, PI } = Math
 const tau = PI * 2
-const chalk = 0xF3EBDD, blush = 0xE8D6B8, clay = 0xC9A46A, lilac = 0xF4E6CD
-const shadow = 0x441A28, coral = 0xFF5A45, brass = 0xC9A46A
+const chalk = 0xEFE6D2, blush = 0xDBB797, clay = 0xBE7856, lilac = 0xE49D77
+const shadow = 0x0F3436, coral = 0xFF8A3D, brass = 0xBE7856
 
 export function createCity(scene, renderer, low = false) {
   const size = low ? 1024 : 2048
-  const sun = new T.DirectionalLight(0xFFF5E8, 2.02)
+  const sun = new T.DirectionalLight(0xF7F1E3, 1.72)
   sun.position.set(6, 9, -5)
   sun.castShadow = true
   Object.assign(sun.shadow.camera, { left:-11, right:11, bottom:-11, top:11, near:.1, far:30 })
@@ -16,9 +16,9 @@ export function createCity(scene, renderer, low = false) {
   sun.shadow.normalBias = .018
   sun.shadow.bias = -.00018
   sun.shadow.radius = 3
-  const edge = new T.DirectionalLight(0xFFE6C4, .45)
+  const edge = new T.DirectionalLight(0xEFE6D2, .45)
   edge.position.set(-6, 4, -5)
-  scene.add(sun, edge, new T.HemisphereLight(0xFFF0DF, 0x59192E, 1.51))
+  scene.add(sun, edge, new T.HemisphereLight(0xF7F1E3, 0x0F3436, 1.51))
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = T.PCFShadowMap
   renderer.shadowMap.autoUpdate = false
@@ -33,6 +33,14 @@ export function createCity(scene, renderer, low = false) {
   const tree = new T.OctahedronGeometry(1, 0)
   const model = new T.Group()
   const anim = []
+  // Shift the unlit faces toward deep teal without tinting the sunlit oat roofs.
+  porcelain.onBeforeCompile = shader => {
+    shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', [
+      'float lightLevel = dot(outgoingLight, vec3(.2126,.7152,.0722)) / max(.001,dot(diffuseColor.rgb,vec3(.2126,.7152,.0722)));',
+      'outgoingLight = mix(vec3(.00478,.03434,.03689),outgoingLight,smoothstep(.12,.60,lightLevel));',
+      '#include <opaque_fragment>'
+    ].join('\n'))
+  }
   const bays = []
   const moulds = new Map()
   function place(parent,x,y,z,rotation=0){
@@ -95,19 +103,19 @@ export function createCity(scene, renderer, low = false) {
     const stem=part(g,tree,lilac,x,.2+h*.46,z,h*.116,h*.54,h*.116,PI/4)
     stem.rotation.y+=x
   }
-  // Soft occlusion at contact points remains legible even with low shadow resolution.
+  // Flat occlusion at contact points remains legible even with low shadow resolution.
   const n=64, rgba=new Uint8Array(n*n*4)
   for(let i=0;i<n*n;i++){
     const r=Math.hypot((i%n-32)/32, (Math.floor(i/n)-32)/32)
-    rgba.set([255,255,255,Math.round(255*Math.max(0,1-r*r)**3)],i*4)
+    rgba.set([255,255,255,r<.64?255:0],i*4)
   }
   const texture=new T.DataTexture(rgba,n,n)
-  texture.magFilter=T.LinearFilter
+  texture.magFilter=T.NearestFilter
   texture.needsUpdate=true
   const shadeGeo = new T.PlaneGeometry()
   shadeGeo.rotateX(-PI/2)
   const shadeMat = new T.MeshBasicMaterial({map:texture,transparent:true,opacity:.48,depthWrite:false})
-  const shade=(g,x,y,z,w,d)=>part(g,shadeGeo,0x16070F,x,y+.007,z,w,1,d)
+  const shade=(g,x,y,z,w,d)=>part(g,shadeGeo,0x0F3436,x,y+.007,z,w,1,d)
   disc(model,shadow,0,-.55,0,9.79,.19)
   disc(model,coral,0,-.31,0,10,.39)
   disc(model,blush,0,-.084,0,9.94,.168)
@@ -367,7 +375,10 @@ export function createCity(scene, renderer, low = false) {
     }
   })
   // Keep the static shadow map independent of moving components.
-  const routeMat = new T.MeshStandardMaterial({vertexColors:true,roughness:.85})
+  const routeMat = new T.MeshBasicMaterial({vertexColors:true})
+  // Tint only the secondary surfaces, preserving the shared oat trim and route color.
+  const walls=[0xE8CFAC,0xC58160,0xEFC5A9,0xB56D50,0xDDA67A,0xDBB797]
+  bays.forEach((bay,i)=>bay.traverse(o=>{if(o.tint===blush)o.tint=walls[i]}))
   const batches=new Map()
   model.updateMatrixWorld(true)
   model.traverse(o=>{
@@ -392,7 +403,7 @@ export function createCity(scene, renderer, low = false) {
     scene.add(mesh)
     if(!items[0].route && geo!==tree)moving.push([mesh,items])
   }
-  const dim=new T.Color(0x472033),accent=new T.Color(0xFF5A45)
+  const dim=new T.Color(0x0F3436),accent=new T.Color(0xFF8A3D)
   let previous=-2
   return {
     update(t,selected=-1,hover=-1){

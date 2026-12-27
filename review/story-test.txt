@@ -1,7 +1,0 @@
-1440 http://127.0.0.1:5198/contact
-390 http://127.0.0.1:5198/contact
-320 http://127.0.0.1:5198/contact
-768 http://127.0.0.1:5198/contact
-844 http://127.0.0.1:5198/contact
-Contact failure, retry and disk delivery verified
-Passed

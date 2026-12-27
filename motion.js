@@ -110,19 +110,19 @@ export function frame(camera,p,dt,selected,reduced,exit=0) {
   dot.style.transform = 'translate('+(px-50)+'px,'+(py-50)+'px) scale('+d/100+')'
   dot.style.opacity = 1-reveal
   // Uncover the mechanism from its central switch out to the coral rim.
-  dot.style.maskImage = reveal > 0 && reveal < 1 ?
-    'radial-gradient(circle closest-side, transparent '+(reveal*145-45)+'%, black '+(reveal*145)+'%)' : 'none'
+  // A crisp opening in the 100px dot follows the same reveal progress.
+  const r=50*reveal
+  dot.style.clipPath=reveal>0&&reveal<1?
+    'path(evenodd, "M0 0H100V100H0Z M50 '+(50-r)+'a'+r+' '+r+' 0 1 0 0 '+(2*r)+'a'+r+' '+r+' 0 1 0 0 '+(-2*r)+'Z")':'none'
   layer(statement,ease(.375,.414,p)*(1-ease(.46,.5,p)))
   if (coda) coda.style.opacity = ease(.418,.439,p)
   layer(services,ease(.493,.524,p)*(1-ease(.02,.23,exit)))
   layer(world,reveal>0 ? 1-ease(.24,.42,exit) : 0)
   if (!camera || !reveal) return
 
-  // Feather the enlarged foreground where it meets the service typography.
+  // Clip the enlarged foreground where it meets the service typography.
   const edge = lean * (mobile ? explore : 1)
-  world.style.maskImage = mobile ?
-    'linear-gradient(to bottom,black '+(100-64*edge)+'%,transparent '+(108-62*edge)+'%)' :
-    'linear-gradient(to right,transparent '+(38*edge)+'%,black '+(47*edge)+'%)'
+  world.style.clipPath=mobile?'inset(0 0 '+(64*edge)+'% 0)':'inset(0 0 0 '+(38*edge)+'%)'
   pose(camera,selected,dt,reduced,lean,explore,px,py,d)
 }
 

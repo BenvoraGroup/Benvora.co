@@ -1,1 +1,20 @@
-{"name":"full-stop-experiment","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"node serve.mjs","build":"node serve.mjs build","test":"node verify.mjs && node review.mjs"}}
+{
+  "name": "full-stop-experiment",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.local --watch serve.mjs",
+    "build": "node serve.mjs build",
+    "test": "node tests/verify.mjs && node tests/review.mjs",
+    "convex:setup": "npm install convex && node setup-convex.mjs",
+    "convex:dev": "convex dev",
+    "test:backend": "node tests/verify.mjs && node tests/verify-backend.mjs",
+    "admin": "node start-admin.mjs",
+    "test:admin": "node tests/verify-admin.mjs",
+    "recover:enquiry": "node --env-file=.env.local --env-file=.env.admin recover-enquiry.mjs"
+  },
+  "dependencies": {
+    "convex": "^1.52.0"
+  }
+}

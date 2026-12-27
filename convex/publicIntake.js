@@ -3,7 +3,7 @@ import {internal} from './_generated/api'
 const origins=new Set(['https://benvora.co.in','https://www.benvora.co.in','https://muzzy-7.github.io'])
 const services=new Set(['Website development','Mobile applications','Custom software','AI and automation','Product engineering','Cloud and infrastructure','Other','Not sure yet'])
 
-function cors(request){
+export function cors(request){
   const origin=request.headers.get('Origin')
   if(!origins.has(origin))return null
   return {'Access-Control-Allow-Origin':origin,'Vary':'Origin','Cache-Control':'no-store',

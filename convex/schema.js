@@ -3,6 +3,7 @@ import {v} from 'convex/values'
 import {fields,status} from './fields'
 
 export default defineSchema({
+  studioAccess:defineTable({hash:v.string(),kind:v.union(v.literal('code'),v.literal('session')),expires:v.number()}),
   articles:defineTable({
     slug:v.string(), ...fields, published:v.boolean(),
     draft:v.optional(v.object(fields)), revision:v.optional(v.number())

@@ -1,6 +1,7 @@
 'use strict'
 const $=id=>document.getElementById(id)
 // The static public site only uses the production inbox.
+const online=document.body.hasAttribute('data-online')
 const production=location.port==='5211'
 const initialTable=production?'enquiries':'articles'
 if(production){
@@ -9,7 +10,7 @@ if(production){
   $('articles').hidden=true
 }
 const form=$('story'), fields=form.elements
-let session=sessionStorage.getItem('studio'),table,current,cursor,dirty=false,pending,localUrl,busy=false
+let session=online?null:sessionStorage.getItem('studio'),table,current,cursor,dirty=false,pending,localUrl,busy=false
 function element(tag,text){
   const node=document.createElement(tag)
   node.textContent=text
@@ -23,7 +24,7 @@ function show(id){
 }
 function clear(){
   session=null
-  sessionStorage.removeItem('studio')
+  if(!online)sessionStorage.removeItem('studio')
   $('rows').replaceChildren()
   $('reading').replaceChildren()
   form.reset()
@@ -42,7 +43,7 @@ async function run(fn){
   finally{busy=false}
 }
 async function request(path,body,auth=session){
-  const response=await fetch('/admin/'+path,{method:'POST',headers:{Authorization:'Bearer '+auth,
+  const response=await fetch((online?'https://precious-grouse-682.convex.site/studio/':'/admin/')+path,{method:'POST',headers:{Authorization:'Bearer '+auth,
     'Content-Type':body instanceof Blob?body.type:'application/json'},body:body instanceof Blob?body:JSON.stringify(body)})
   const result=await response.json()
   if(response.status===401)clear()
@@ -65,7 +66,7 @@ $('login').onsubmit=e=>{
     const code=$('code').value.trim()
     $('code').value=''
     session=(await request('login',{},code)).session
-    sessionStorage.setItem('studio',session)
+    if(!online)sessionStorage.setItem('studio',session)
     await browse(initialTable)
   })
 }
@@ -124,7 +125,7 @@ async function browse(name,more=false){
 }
 function cover(src){
   $('cover').hidden=!src
-  if(src)$('cover').src=src
+  if(src)$('cover').src=online&&src.startsWith('/vendor/')?'..'+src:src
   else $('cover').removeAttribute('src')
 }
 function edit(row={revision:-1}){
@@ -202,7 +203,7 @@ async function save(mode){
     $('unpublish').hidden=!current.published
     $('discard').hidden=true
     if(mode!=='unpublish')dirty=false
-    $('message').textContent=mode==='draft'?'Draft saved.':mode==='publish'?'Published to the development Journal.':'Unpublished. The article is now private.'
+    $('message').textContent=mode==='draft'?'Draft saved.':mode==='publish'?(online?'Published to the Journal.':'Published to the development Journal.'):'Unpublished. The article is now private.'
   }finally{form.querySelector('fieldset').disabled=false}
 }
 form.onsubmit=e=>{e.preventDefault();run(()=>save(e.submitter?.value||'draft'))}

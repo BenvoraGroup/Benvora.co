@@ -51,6 +51,19 @@ async function request(path,body,auth=session){
   return result
 }
 const api=(action,args)=>request('api',{action,args})
+function confirmAction(title,message,label){
+  const dialog=$('confirmAction')
+  $('confirmTitle').textContent=title
+  $('confirmText').textContent=message
+  $('acceptAction').textContent=label
+  dialog.returnValue=''
+  $('cancelAction').onclick=()=>dialog.close('cancel')
+  $('acceptAction').onclick=()=>dialog.close('confirm')
+  return new Promise(resolve=>{
+    dialog.addEventListener('close',()=>resolve(dialog.returnValue==='confirm'),{once:true})
+    dialog.showModal()
+  })
+}
 function navigate(fn){
   if(busy)return
   if(!dirty)return run(fn)
@@ -70,7 +83,10 @@ $('login').onsubmit=e=>{
     await browse(initialTable)
   })
 }
-$('logout').onclick=()=>navigate(async()=>{await request('logout',{});clear()})
+$('logout').onclick=()=>navigate(async()=>{
+  if(!await confirmAction('Sign out?','Your Studio session will end.','Sign out'))return
+  await request('logout',{});clear()
+})
 $('articles').onclick=$('back').onclick=()=>navigate(()=>browse('articles'))
 $('enquiries').onclick=()=>navigate(()=>browse('enquiries'))
 $('refresh').onclick=()=>run(()=>browse('enquiries'))
@@ -141,6 +157,7 @@ function edit(row={revision:-1}){
   fields.date.valueAsDate=Number.isFinite(date.valueOf())?date:new Date()
   cover(row.previewUrl||row.image)
   $('unpublish').hidden=!row.published
+  $('deleteDraft').hidden=!row._id||!!row.published
   $('fields').hidden=false
   $('reading').hidden=true
   $('preview').textContent='Preview'
@@ -209,6 +226,12 @@ async function save(mode){
     $('message').textContent=''
     if(!await approveMissingCover(hasImage))return
   }
+  if(mode==='publish'||mode==='unpublish'){
+    const publishing=mode==='publish'
+    if(!await confirmAction(publishing?'Publish article?':'Unpublish article?',
+      publishing?'This article will be visible in the public Journal.':'This article will be removed from the public Journal.',
+      publishing?'Publish':'Unpublish'))return
+  }
   form.querySelector('fieldset').disabled=true
   try{
     if(file&&mode!=='unpublish'){
@@ -224,11 +247,20 @@ async function save(mode){
     fields.slug.readOnly=true
     if(mode!=='draft')current.published=mode==='publish'
     $('unpublish').hidden=!current.published
+    $('deleteDraft').hidden=!current._id||!!current.published
     $('discard').hidden=true
     if(mode!=='unpublish')dirty=false
     $('message').textContent=mode==='draft'?'Draft saved.':mode==='publish'?(online?'Published to the Journal.':'Published to the development Journal.'):'Unpublished. The article is now private.'
   }finally{form.querySelector('fieldset').disabled=false}
 }
 form.onsubmit=e=>{e.preventDefault();run(()=>save(e.submitter?.value||'draft'))}
+$('deleteDraft').onclick=()=>run(async()=>{
+  if(!current?._id||current.published)return
+  if(!await confirmAction('Delete draft?','This permanently deletes the saved draft. This cannot be undone.','Delete draft'))return
+  await api('deleteDraft',{id:current._id,revision:current.revision})
+  dirty=false
+  await browse('articles')
+  $('message').textContent='Draft deleted.'
+})
 $('unpublish').onclick=()=>run(()=>save('unpublish'))
 if(session)run(()=>browse(initialTable))

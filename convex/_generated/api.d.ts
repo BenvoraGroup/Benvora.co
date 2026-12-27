@@ -13,6 +13,8 @@ import type * as enquiries from "../enquiries.js";
 import type * as fields from "../fields.js";
 import type * as http from "../http.js";
 import type * as journal from "../journal.js";
+import type * as publicIntake from "../publicIntake.js";
+import type * as studio from "../studio.js";
 
 import type {
   ApiFromModules,
@@ -26,6 +28,8 @@ declare const fullApi: ApiFromModules<{
   fields: typeof fields;
   http: typeof http;
   journal: typeof journal;
+  publicIntake: typeof publicIntake;
+  studio: typeof studio;
 }>;
 
 /**

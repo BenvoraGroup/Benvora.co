@@ -28,8 +28,13 @@
 <label>Describe the image<input name="alt" maxlength="300"></label>
 </div>
 <article id="reading" hidden></article>
-<div class="bar"><button type="submit" value="draft">Save draft</button><button type="submit" value="publish" class="primary">Publish</button><button type="button" id="unpublish">Unpublish</button></div>
+<div class="bar"><button type="submit" value="draft">Save draft</button><button type="submit" value="publish" class="primary">Publish</button><button type="button" id="deleteDraft" hidden>Delete draft</button><button type="button" id="unpublish">Unpublish</button></div>
 </fieldset></form></section>
+<dialog id="confirmAction" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+<h2 id="confirmTitle"></h2><p id="confirmText"></p>
+<div class="bar"><button id="cancelAction" type="button" autofocus>Cancel</button>
+<button id="acceptAction" type="button" class="primary">Confirm</button></div>
+</dialog>
 <dialog id="coverWarning" aria-labelledby="warningTitle" aria-describedby="warningText">
 <h2 id="warningTitle"></h2><p id="warningText"></p>
 <div class="bar"><button id="editCover" type="button" autofocus>Keep editing</button>

@@ -59,6 +59,7 @@ try{
  await p.click('#enquiries')
  await p.locator('#refresh').waitFor()
  await p.click('#logout')
+ await p.click('#acceptAction')
  await p.locator('#login').waitFor()
  console.log('Online Journal, article, one-use login, expiry, editor, inbox and logout passed')
 }finally{await browser.close()}

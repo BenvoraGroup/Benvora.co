@@ -54,3 +54,15 @@ export const save=internalMutation({
     return {revision:next}
   }
 })
+
+export const deleteDraft=internalMutation({
+  args:{id:v.id('articles'),revision:v.number()},
+  handler:async({db},{id,revision})=>{
+    const row=await db.get(id)
+    // Never delete a live article or overwrite a newer editor's work.
+    if(!row||row.published||(row.revision??0)!==revision)
+      return {error:'Only an unchanged unpublished draft can be deleted. Reopen the article.'}
+    await db.delete(id)
+    return {deleted:true}
+  }
+})

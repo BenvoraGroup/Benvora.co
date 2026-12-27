@@ -39,6 +39,7 @@ async function adminRequest(ctx,request){
     }
     const {action,args}=await request.json()
     if(action==='browse')return Response.json(await ctx.runQuery(internal.admin.browse,args))
+    if(action==='deleteDraft')return Response.json(await ctx.runMutation(internal.admin.deleteDraft,args))
     if(action==='save')return Response.json(await ctx.runMutation(internal.admin.save,args))
     if(action==='status'){
       await ctx.runMutation(internal.admin.changeStatus,args)

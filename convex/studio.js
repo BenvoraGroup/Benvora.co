@@ -53,3 +53,14 @@ export const logout=internalMutation({
     if(row?.kind==='session'&&row.hash===hash)await db.delete(row._id)
   }
 })
+
+// Dashboard-only revocation also invalidates unused sign-in codes.
+export const revokeAll=internalMutation({
+  args:{},
+  handler:async({db})=>{
+    const row=await db.query('studioAccess').unique()
+    if(!row)return {revoked:false}
+    await db.delete(row._id)
+    return {revoked:true}
+  }
+})

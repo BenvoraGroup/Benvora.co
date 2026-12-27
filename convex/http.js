@@ -2,7 +2,11 @@ import {httpRouter} from 'convex/server'
 import {httpAction,env} from './_generated/server'
 import {internal} from './_generated/api'
 
+import {submit,preflight} from './publicIntake'
+
 const http=httpRouter()
+http.route({path:'/public/enquiries',method:'OPTIONS',handler:httpAction(preflight)})
+http.route({path:'/public/enquiries',method:'POST',handler:httpAction(submit)})
 http.route({
   path:'/enquiries',method:'POST',
   handler:httpAction(async (ctx,request)=>{

@@ -26,11 +26,8 @@ for (const page of pages) {
   await writeFile(join(output, page + '.html'), html)
 }
 
-// A static host cannot process the private intake endpoint.
+// Publish only the HTTP action URL. Admin credentials stay on the operator's machine.
 const contact = (await readFile(join(root, 'contact.js'), 'utf8'))
-  .replace("if(location.protocol==='file:'){", 'if(true){')
-  .replace('This offline preview cannot send. Open the site with launch.cmd or email hello@benvora.com.',
-    'Online submissions are unavailable on this site. Please email hello@benvora.com.')
+  .replace("'/api/intake'", "'https://precious-grouse-682.convex.site/public/enquiries'")
 await writeFile(join(output, 'contact.js'), contact)
 await writeFile(join(output, '.nojekyll'), '')
-console.log('GitHub Pages site generated in pages-site/')

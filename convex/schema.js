@@ -10,5 +10,5 @@ export default defineSchema({
   enquiries:defineTable({
     name:v.string(),email:v.string(),project_type:v.string(),
     project_description:v.string(),status
-  })
+  }).index("by_email",["email"])
 })

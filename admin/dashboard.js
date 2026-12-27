@@ -1,5 +1,13 @@
 'use strict'
 const $=id=>document.getElementById(id)
+// The static public site only uses the production inbox.
+const production=location.port==='5211'
+const initialTable=production?'enquiries':'articles'
+if(production){
+  document.querySelector('#login small').textContent='Private workspace · Production'
+  document.querySelector('header em').textContent='Live inbox'
+  $('articles').hidden=true
+}
 const form=$('story'), fields=form.elements
 let session=sessionStorage.getItem('studio'),table,current,cursor,dirty=false,pending,localUrl,busy=false
 function element(tag,text){
@@ -58,7 +66,7 @@ $('login').onsubmit=e=>{
     $('code').value=''
     session=(await request('login',{},code)).session
     sessionStorage.setItem('studio',session)
-    await browse('articles')
+    await browse(initialTable)
   })
 }
 $('logout').onclick=()=>navigate(async()=>{await request('logout',{});clear()})
@@ -199,4 +207,4 @@ async function save(mode){
 }
 form.onsubmit=e=>{e.preventDefault();run(()=>save(e.submitter?.value||'draft'))}
 $('unpublish').onclick=()=>run(()=>save('unpublish'))
-if(session)run(()=>browse('articles'))
+if(session)run(()=>browse(initialTable))

@@ -1,6 +1,12 @@
 import {internal} from './_generated/api'
 
 const origins=new Set(['https://benvora.co.in','https://www.benvora.co.in','https://muzzy-7.github.io'])
+// Explicit origins only. Configure separately in the development deployment.
+for (const value of (process.env.BENVORA_ALLOWED_ORIGINS || '').split(',').map(s=>s.trim()).filter(Boolean)) {
+  const url = new URL(value)
+  if (url.protocol !== 'https:' || url.origin !== value) throw Error('Invalid allowed origin')
+  origins.add(value)
+}
 const services=new Set(['Website development','Mobile applications','Custom software','AI and automation','Product engineering','Cloud and infrastructure','Other','Not sure yet'])
 
 export function cors(request){

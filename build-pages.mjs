@@ -10,6 +10,8 @@ const mode = process.env.BENVORA_PAGES_MODE || 'project'
 if (!['project', 'domain'].includes(mode)) throw Error('Unknown Pages mode')
 const prefix = mode === 'project' ? '/soemthing/' : '/'
 const origin = 'https://www.benvora.co.in'
+const convexSite = process.env.BENVORA_CONVEX_SITE_URL || 'https://precious-grouse-682.convex.site'
+if (!/^https:\/\/[a-z0-9-]+\.convex\.site$/.test(convexSite)) throw Error('Invalid Convex site URL')
 const out = join(root, 'pages-site')
 const pages = {
   index: ['Benvora | Software Engineering for Businesses', 'Benvora is an Indian software engineering company building websites, applications, custom software, AI automation and cloud solutions.'],
@@ -76,7 +78,7 @@ for (const asset of ['style.css','main.js','city.js','motion.js','scroll.js','in
   await cp(join(root, asset), join(out, asset), { recursive: true })
 }
 await write('contact.js',(await read('contact.js'))
-  .replace("'/api/intake'","'https://precious-grouse-682.convex.site/public/enquiries'"))
+  .replace("'/api/intake'",JSON.stringify(convexSite+'/public/enquiries')))
 const imageMap = JSON.parse(await read('image-map.json'))
 const measurementId = process.env.BENVORA_GA4_ID || ''
 if (measurementId && !/^G-[A-Z0-9]+$/.test(measurementId)) throw Error('Invalid GA4 measurement ID')
@@ -132,7 +134,7 @@ function decorate(html, file, title, description, article) {
   html = html.replace(/(href|src)="([^"]*)"/g, (_, attr, target) => attr+'="'+local(target,file)+'"')
     .replaceAll('"/vendor/three.module.min.js"', '"'+local('/vendor/three.module.min.js',file)+'"')
   // Relative asset paths also keep the Three.js import graph under the project prefix.
-  return protect(html,Boolean(measurementId))
+  return protect(html,Boolean(measurementId),convexSite)
 }
 for (const [page, [title, description]] of Object.entries(pages)) {
   await write(page+'.html', decorate(await read(page+'.html'),page+'.html',title,description))

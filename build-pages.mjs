@@ -32,6 +32,14 @@ const absolute = file => origin + '/' + (file === 'index.html' ? '' : file)
 const approved = new Set((process.env.BENVORA_JOURNAL_APPROVED_SLUGS || '')
   .split(',').map(s => s.trim()).filter(Boolean))
 let articles = []
+const journalEnabled = process.env.BENVORA_JOURNAL_ENABLED === 'true'
+console.log(`Journal configuration: enabled=${journalEnabled}, approved slug count=${approved.size}`)
+// Fail an enabled build with an actionable error instead of replacing the site
+// with a release that silently omits the Journal.
+if (journalEnabled && approved.size < 3) {
+  throw Error('Journal requires at least 3 comma-separated unique slugs in BENVORA_JOURNAL_APPROVED_SLUGS')
+}
+if (!journalEnabled) console.log('Journal disabled. Set BENVORA_JOURNAL_ENABLED to exactly true to enable it.')
 if (process.env.BENVORA_JOURNAL_ENABLED==='true' && approved.size >= 3) {
   const response = await fetch('https://precious-grouse-682.convex.cloud/api/query', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -47,6 +55,12 @@ if (process.env.BENVORA_JOURNAL_ENABLED==='true' && approved.size >= 3) {
     if(item.image && !/^(?:\/vendor\/[\w.-]+\.(?:jpg|jpeg|png|webp)|https:\/\/precious-grouse-682\.convex\.cloud\/api\/storage\/[\w-]+)$/i.test(item.image))throw Error('Invalid cover URL')
   }
   const confirmed = valid.filter(a => approved.has(a.slug))
+  console.log(`Journal production records: published=${result.value.length}, valid=${valid.length}, approved matches=${confirmed.length}`)
+  if (confirmed.length < 3) {
+    const validSlugs = new Set(valid.map(a => a.slug))
+    const unmatched = [...approved].filter(slug => !validSlugs.has(slug))
+    throw Error(`Journal requires 3 matching valid published production articles. Unmatched approved slugs: ${unmatched.join(', ') || '(none)'}`)
+  }
   // Once three real posts are confirmed, newly published Studio posts enter
   // automatically. Unconfirmed original seed examples remain excluded.
   const examples = new Set(seedExamples.map(a => a.slug))

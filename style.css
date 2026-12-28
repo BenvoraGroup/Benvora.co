@@ -844,3 +844,21 @@ a:hover .link-arrow,a:focus-visible .link-arrow,.site-footer .address:is(:hover,
 @media (prefers-reduced-motion:reduce) {
   .elastic-edge {display:none}
 }
+
+/* The city is clipped at 38% of the stage in the desktop camera view.
+   Keep the service column and its controls inside the clear area. */
+#scene #services,#scene #statement {
+  width:calc(38vw - var(--edge) - clamp(12px,1.5vw,28px));
+  min-width:0;
+  z-index:2
+}
+#scene .service-heading {gap:12px;flex-wrap:wrap}
+#scene .service-heading h2 {min-width:0}
+#scene #services li button {min-width:0;gap:.35em}
+#scene #services li p {
+  min-width:0;max-width:100%;overflow-wrap:break-word
+}
+@media (max-width:800px) and (orientation:portrait) {
+  /* The city moves above the text in the portrait camera view. */
+  #scene #services,#scene #statement {width:90vw}
+}

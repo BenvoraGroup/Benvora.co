@@ -26,6 +26,7 @@ jobs:
           BENVORA_PAGES_MODE: ${{ vars.BENVORA_PAGES_MODE || 'project' }}
           BENVORA_JOURNAL_APPROVED_SLUGS: ${{ vars.BENVORA_JOURNAL_APPROVED_SLUGS }}
           BENVORA_GA4_ID: ${{ vars.BENVORA_GA4_ID }}
+          BENVORA_JOURNAL_ENABLED: ${{ vars.BENVORA_JOURNAL_ENABLED }}
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
           path: pages-site

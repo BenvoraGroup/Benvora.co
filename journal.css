@@ -8,7 +8,7 @@ main.journal {position:static;overflow:visible;height:auto;width:90%;max-width:1
 .mast h1 {font-size:clamp(76px,12vw,200px)}
 .journal h1 span,.entry span,.entry:hover h2,.back:hover {color:var(--ink)}
 .entry {grid-template-columns:23% 1fr auto;border-top:1px solid #648481;padding:3vw 0}
-.entry span {font-size:1.6em}
+.entry > .link-arrow {width:clamp(20px,2vw,32px);height:auto;color:var(--coral)}
 .entry h2,.prose h2 {font-size:clamp(34px,3.4vw,62px);line-height:1.08;margin-bottom:.25em}
 .byline {margin-top:1.3em;font-size:16px;opacity:.75}
 .journal-feature {grid-template-columns:46% 1fr auto}
@@ -44,7 +44,9 @@ article .cover {margin:4vw auto}
 .cover[src$="Kaaty_News_Logo.jpg"] {background:white}
 .cover[src$="logo_long.PNG"] {background:#09090b}
 
-.journal .entry span,.journal h1 span,.journal .entry:hover h2 {color:var(--coral)}
+.journal h1 span,.journal .entry:hover h2 {color:var(--coral)}
 
 .journal-feature.text-only{grid-template-columns:minmax(0,1fr) auto}
 .journal article>div:first-child+.prose{margin-top:2rem}
+
+.back .link-arrow {margin-right:.3em}

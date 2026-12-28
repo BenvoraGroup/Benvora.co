@@ -71,7 +71,7 @@ if (process.env.BENVORA_JOURNAL_ENABLED==='true' && approved.size >= 3) {
 // The output is generated exclusively by this script.
 await rm(out, { recursive: true, force: true })
 await mkdir(out, { recursive: true })
-for (const asset of ['style.css','main.js','city.js','motion.js','scroll.js','contact.js',
+for (const asset of ['style.css','main.js','city.js','motion.js','scroll.js','interactions.js','contact.js',
   'mark.png','wordmark.png','share.png','social','vendor','journal.css']) {
   await cp(join(root, asset), join(out, asset), { recursive: true })
 }

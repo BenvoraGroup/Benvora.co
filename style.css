@@ -662,3 +662,185 @@ form button:hover {color:#0F3436}
   #scene {height:100svh}
   .stops {bottom:100svh}
 }
+
+/* Match the Journal navigation scale and use a plain underline. */
+header {font-size:clamp(17px,1.42vw,24px)}
+header nav {gap:clamp(18px,3vw,54px)}
+header nav a {position:relative;white-space:nowrap;padding:.7em 0}
+header nav a::after {
+  content:"";position:absolute;left:0;right:0;bottom:.35em;height:2px;
+  background:#F7F1E3;opacity:0
+}
+header nav a:is(:hover,:focus-visible,[aria-current="page"])::after {opacity:1}
+header.on-ivory nav a::after {background:#0F3436}
+header .brand {font-size:clamp(18px,1.5vw,28px);gap:.6em;flex:none}
+header .brand>img {width:2.8em}
+header .brand span {width:8em}
+@media (max-width:800px) {
+  header {font-size:14px}
+  header nav {gap:clamp(12px,3vw,24px)}
+  header .brand {font-size:13px}
+}
+@media (max-height:520px) and (orientation:landscape) {
+  header {font-size:14px}
+  header .brand {font-size:16px}
+}
+
+.section-pending {opacity:0;translate:0 18px}
+.section-pending.section-entered {
+  opacity:1;translate:0 0;
+  transition:opacity .55s ease,translate .55s cubic-bezier(.2,.7,.2,1)
+}
+@media (prefers-reduced-motion:reduce) {
+  .section-pending {opacity:1;translate:none;transition:none}
+}
+
+/* Provide immediate feedback while preserving native focus and touch behavior. */
+:where(button,.actions a,.detail,.prompt a) {
+  transition:color .18s ease,background-color .18s ease,scale .14s ease
+}
+:where(button,.actions a,.detail,.prompt a):active {scale:.97}
+@media (prefers-reduced-motion:reduce) {
+  :where(button,.actions a,.detail,.prompt a):active {scale:none}
+}
+
+.page-curtain {
+  position:fixed;inset:0;z-index:10000;pointer-events:none;
+  background:#174A4C;opacity:0
+}
+
+/* Motion is additive and leaves the existing layout and controls in place. */
+.has-motion-indicator {position:relative}
+@media (max-width:800px) and (orientation:portrait) {
+  #services.has-motion-indicator {position:absolute}
+}
+.service-indicator {
+  position:absolute;top:0;left:0;width:8px;height:8px;border-radius:50%;
+  background:var(--coral);pointer-events:none;z-index:2
+}
+.service-indicator[hidden] {display:none}
+#services.has-motion-indicator li button::after {opacity:0}
+.motion-control {
+  translate:var(--mag-x,0px) var(--mag-y,0px);
+  transition:translate .24s cubic-bezier(.2,.75,.2,1),scale .12s ease,color .2s ease
+}
+.motion-control.motion-pressed,.motion-control:active {scale:.96}
+.spotlight-card {position:relative;isolation:isolate}
+.spotlight-card::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(420px circle at var(--spot-x,50%) var(--spot-y,50%),
+    rgb(255 138 61 / .18),transparent 70%);
+  opacity:0;transition:opacity .25s ease
+}
+.spotlight-card.spotlight-active::before {opacity:1}
+@media (prefers-reduced-motion:reduce) {
+  .motion-control,.motion-control.motion-pressed,.motion-control:active {
+    translate:none;scale:none;transition:none
+  }
+  .spotlight-card::before {display:none}
+}
+
+/* Include service selectors and dynamically created buttons in press feedback. */
+@media (prefers-reduced-motion:no-preference) {
+  button:active {scale:.985}
+}
+
+/* Shared press feedback for link-based buttons as well as native buttons. */
+@media (prefers-reduced-motion:no-preference) {
+  :is(.hero-contact,.paths a,.detail,.actions a,header nav a).motion-pressed,
+  :is(.hero-contact,.paths a,.detail,.actions a,header nav a):active {scale:.96}
+}
+.hero-contact,.paths a,.detail {display:inline-block}
+.paths a {transform-origin:left center}
+.hero-contact,.paths a,.detail {transform-origin:center}
+@media (prefers-reduced-motion:no-preference) and (pointer:fine) {
+  .about .offerings .paths > .spotlight-card {
+    position:relative;isolation:isolate
+  }
+  .about .offerings .spotlight-card::before {
+    z-index:0;
+    background:radial-gradient(340px circle at var(--spot-x,50%) var(--spot-y,50%),
+      rgb(255 138 61 / .32),transparent 72%)
+  }
+  .about .offerings .spotlight-card > * {position:relative;z-index:1}
+}
+.elastic-edge {
+  position:fixed;top:0;left:0;right:0;height:56px;z-index:9998;
+  pointer-events:none;transform:scaleY(0);transform-origin:top;
+  background:linear-gradient(to bottom,rgb(255 138 61 / .32),transparent)
+}
+.elastic-edge.at-bottom {
+  top:auto;bottom:0;transform-origin:bottom;
+  background:linear-gradient(to top,rgb(255 138 61 / .32),transparent)
+}
+@media (prefers-reduced-motion:reduce) {
+  .elastic-edge {display:none}
+}
+
+#services li button::after {display:none}
+.expand-mark {
+  display:inline-grid;place-items:center;flex:none;margin-left:auto;
+  width:1.15em;height:1.15em;font:400 1.1em/1 var(--serif);
+  color:var(--ink);transform-origin:center
+}
+#services li button[aria-pressed=true] .expand-mark {color:var(--coral)}
+a .link-arrow,.site-footer .address svg {
+  transition:translate .2s cubic-bezier(.2,.75,.2,1)
+}
+a:hover .link-arrow,a:focus-visible .link-arrow,.site-footer .address:is(:hover,:focus-visible) svg {
+  translate:3px -3px
+}
+.about .offerings .paths > div {
+  transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(0);
+  transition:transform .28s cubic-bezier(.2,.75,.2,1),box-shadow .28s ease
+}
+.about .offerings .paths > div.floating-card {
+  transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(-4px);
+  box-shadow:0 12px 24px rgb(0 0 0 / .15)
+}
+@media (prefers-reduced-motion:reduce) {
+  .about .offerings .paths > div,.about .offerings .paths > div.floating-card {
+    transform:none;transition:none;box-shadow:none
+  }
+  a:hover .link-arrow,a:focus-visible .link-arrow,
+  .site-footer .address:is(:hover,:focus-visible) svg {translate:none}
+}
+
+/* Individual transform properties preserve the existing image animations. */
+@media (pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .floating-image {
+    rotate:0deg;translate:0 0;
+    transition:rotate .3s ease-out,translate .3s ease-out
+  }
+  .floating-image.image-floating {
+    rotate:var(--image-axis-x,0) var(--image-axis-y,1) 0 2deg;
+    translate:0 -3px
+  }
+}
+
+/* Retain the card spotlight and touch-edge feedback independently of images. */
+@media (prefers-reduced-motion:no-preference) {
+  :is(.hero-contact,.paths a,.detail,.actions a,header nav a).motion-pressed,
+  :is(.hero-contact,.paths a,.detail,.actions a,header nav a):active {scale:.96}
+}
+.hero-contact,.paths a,.detail {display:inline-block}
+@media (prefers-reduced-motion:no-preference) and (pointer:fine) {
+  .about .offerings .spotlight-card::before {
+    z-index:0;
+    background:radial-gradient(340px circle at var(--spot-x,50%) var(--spot-y,50%),
+      rgb(255 138 61 / .32),transparent 72%)
+  }
+  .about .offerings .spotlight-card > * {position:relative;z-index:1}
+}
+.elastic-edge {
+  position:fixed;top:0;left:0;right:0;height:56px;z-index:9998;
+  pointer-events:none;transform:scaleY(0);transform-origin:top;
+  background:linear-gradient(to bottom,rgb(255 138 61 / .32),transparent)
+}
+.elastic-edge.at-bottom {
+  top:auto;bottom:0;transform-origin:bottom;
+  background:linear-gradient(to top,rgb(255 138 61 / .32),transparent)
+}
+@media (prefers-reduced-motion:reduce) {
+  .elastic-edge {display:none}
+}

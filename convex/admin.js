@@ -20,7 +20,12 @@ export const browse=internalQuery({
 
 export const changeStatus=internalMutation({
   args:{id:v.id('enquiries'),status},
-  handler:async({db},{id,status})=>{await db.patch('enquiries',id,{status})}
+  handler:async({db},{id,status})=>{
+    const row=await db.get(id)
+    if(!row)throw Error('Enquiry not found')
+    // Preserve the original closure date on repeated status updates.
+    await db.patch(id,{status,closedAt:status==='closed'?(row.closedAt??Date.now()):undefined})
+  }
 })
 
 export const save=internalMutation({

@@ -11,7 +11,8 @@ const imports={
 const entry=(await source('main.js')).replace('./city.js','city').replace('./motion.js','motion')
 const css=await source('style.css')
 const scrolling=await source('scroll.js')
-let html=(await source('index.html')).replace('<script defer src="/scroll.js"></script>',()=>'<script type="module">'+scrolling+'</script>').replace(/.*fonts.googleapis.com.*\n/,'')
+const interactions=await source('interactions.js')
+let html=(await source('index.html')).replace('<script defer src="/interactions.js"></script>',()=>'<script type="module">'+interactions+'</script>').replace('<script defer src="/scroll.js"></script>',()=>'<script type="module">'+scrolling+'</script>').replace(/.*fonts.googleapis.com.*\n/,'')
   .replace('<link rel="stylesheet" href="/style.css">',()=>'<style>'+css+'</style>')
   .replace(/<script type="importmap">.*<\/script>/,()=>'<script type="importmap">'+JSON.stringify({imports})+'</script><script type="module">'+entry+'</script>')
 for(const name of ['mark','wordmark','vendor/kaaty-pos','vendor/kaaty-kds','vendor/menu','vendor/token']){

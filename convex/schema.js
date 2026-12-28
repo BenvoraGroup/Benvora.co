@@ -11,6 +11,6 @@ export default defineSchema({
   }).index('by_slug',['slug']).index('by_status',['published']),
   enquiries:defineTable({
     name:v.string(),email:v.string(),project_type:v.string(),
-    project_description:v.string(),status
-  }).index("by_email",["email"])
+    project_description:v.string(),status,closedAt:v.optional(v.number()),retentionHold:v.optional(v.boolean())
+  }).index("by_email",["email"]).index("by_status_closedAt",["status","closedAt"])
 })

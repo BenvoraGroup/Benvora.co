@@ -19,11 +19,14 @@ async function load(){
     if(!items.length){main.textContent='No articles have been published yet.';return}
     document.title=(article?article.title+' | ':'')+'Journal | Benvora'
     // The shared renderer escapes all editorial fields. Keep links under the Pages project prefix.
-    main.innerHTML=renderJournal(article,items)
+    const markup=renderJournal(article,items)
       .replaceAll('href="/journal/','href="journal.html?article=')
       .replaceAll('href="/journal"','href="journal.html"')
       .replaceAll('href="/contact"','href="contact.html"')
       .replaceAll('src="/vendor/','src="vendor/')
+    const render=()=>{main.innerHTML=markup}
+    if(window.BenvoraMotion)window.BenvoraMotion.animateReorder(main,render)
+    else render()
   }catch{main.textContent='Journal is temporarily unavailable. Please refresh to try again.'}
   finally{main.removeAttribute('aria-busy')}
 }

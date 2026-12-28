@@ -55,7 +55,7 @@ function choose(index){
   dirty=true
 }
 for(const button of controls){
-  button.onclick=()=>choose(+button.dataset.index)
+  button.onclick=()=>choose(selected===+button.dataset.index?-1:+button.dataset.index)
   button.onpointerenter=()=>{hover=+button.dataset.index}
   button.onpointerleave=()=>{hover=-1}
 }

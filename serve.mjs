@@ -19,12 +19,12 @@ if(direct&&process.argv[2]!=='build'){
     throw Error('Missing inbox configuration. Check .env.local before starting the website.')
 }
 export let server
-const files=['index.html','privacy.html','terms.html','cookies.html','scroll.js','work.html','about.html','contact.html','contact.js','main.js','city.js','motion.js','style.css','mark.png','wordmark.png','vendor']
+const files=['index.html','privacy.html','terms.html','cookies.html','scroll.js','interactions.js','work.html','about.html','contact.html','contact.js','main.js','city.js','motion.js','style.css','mark.png','wordmark.png','vendor']
 if(process.argv[2]==='build'){
   for(const file of files)await cp(file,'dist/'+file,{recursive:true})
   await import('./standalone.mjs')
 }else{
-  const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2'}
+  const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2'}
   const pages=new Map([['/','index.html'],['/privacy','privacy.html'],['/terms','terms.html'],['/cookies','cookies.html'],['/work','work.html'],['/about','about.html'],['/contact','contact.html']])
   const port=Number(process.env.PORT||5208)
 

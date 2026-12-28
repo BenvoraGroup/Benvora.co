@@ -8,8 +8,8 @@ export function protect(html,analytics=false,convexSite="https://precious-grouse
     "script-src 'self'"+hash+(analytics?' https://www.googletagmanager.com':''),
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
-    "img-src 'self' data: https://precious-grouse-682.convex.cloud",
-    "connect-src 'self' "+convexSite+(analytics?' https://*.google-analytics.com https://*.analytics.google.com':'')
+    "img-src 'self' data: https://precious-grouse-682.convex.cloud"+(analytics?' https://www.googletagmanager.com https://*.google-analytics.com':''),
+    "connect-src 'self' "+convexSite+(analytics?' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com':'')
   ].join('; ')
   return html.replace(/media="print" onload="[^"]+" /g,'')
     .replace('<head>','<head><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="'+policy+'">')

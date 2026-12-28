@@ -92,10 +92,12 @@ try {
   build('domain',false,'G-TEST123456')
   const consent=await browser.newPage()
   let googleRequests=0
+  const googleUrls=[]
   await consent.route('**/*',async route=>{
     const url=new URL(route.request().url())
     if(url.hostname==='www.googletagmanager.com'){
       googleRequests++
+      googleUrls.push(url.href)
       return route.fulfill({body:'',contentType:'text/javascript'})
     }
     if(url.hostname!=='audit.test')return route.abort()
@@ -110,6 +112,8 @@ try {
   await consent.getByRole('button',{name:'Cookie choices'}).click()
   await consent.getByRole('button',{name:'Allow analytics'}).click()
   await consent.waitForFunction(()=>!!window.dataLayer)
+  await consent.waitForTimeout(100)
+  assert.deepEqual(googleUrls,['https://www.googletagmanager.com/gtm.js?id=GTM-KZWSQC5Z'])
   await consent.evaluate(()=>document.dispatchEvent(new Event('benvora:enquiry-success')))
   const events=await consent.evaluate(()=>window.dataLayer.map(x=>Array.isArray(x)||typeof x?.length==='number'?Array.from(x):x))
   assert.ok(events.some(x=>x.event==='enquiry_success'))

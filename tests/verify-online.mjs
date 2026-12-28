@@ -113,6 +113,7 @@ try {
   await consent.evaluate(()=>document.dispatchEvent(new Event('benvora:enquiry-success')))
   const events=await consent.evaluate(()=>window.dataLayer.map(x=>Array.isArray(x)||typeof x?.length==='number'?Array.from(x):x))
   assert.ok(events.some(x=>x.event==='enquiry_success'))
+  assert.equal(events.filter(x=>x.event==='generate_lead').length,1)
   assert.ok(!JSON.stringify(events).includes('test@example.com'))
   await consent.close()
   console.log('Optional analytics consent and event checks passed with a mock Google script.')

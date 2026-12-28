@@ -20,10 +20,13 @@ function start(){
   document.head.append(script)
 }
 function track(name){
-  if(enabled&&['enquiry_success','email_click','kaaty_story_click'].includes(name))
+  if(enabled&&['enquiry_success','generate_lead','email_click','kaaty_story_click'].includes(name))
     window.dataLayer.push({event:name})
 }
-document.addEventListener('benvora:enquiry-success',()=>track('enquiry_success'))
+document.addEventListener('benvora:enquiry-success',()=>{
+  track('enquiry_success')
+  track('generate_lead')
+})
 document.addEventListener('click',event=>{
   const link=event.target.closest('a')
   if(!link)return

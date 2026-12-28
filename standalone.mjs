@@ -17,6 +17,8 @@ let html=(await source('index.html')).replace('<script defer src="/scroll.js"></
 for(const name of ['mark','wordmark','vendor/kaaty-pos','vendor/kaaty-kds','vendor/menu','vendor/token']){
   html=html.replaceAll('/'+name+'.png','data:image/png;base64,'+(await readFile(name+'.png')).toString('base64'))
 }
+html=html.replaceAll('/vendor/white_logo.png','data:image/png;base64,'+
+  (await readFile('vendor/white_logo.png')).toString('base64'))
 // Offline links stay within the preview. Live submissions require the Node server.
 function links(s){
   return s.replaceAll('href="/#what-we-build"','href="FullStop.html#what-we-build"').replaceAll('href="/terms','href="Terms.html').replaceAll('href="/cookies','href="Cookies.html').replaceAll('href="/privacy','href="Privacy.html').replaceAll('href="/about','href="About.html').replaceAll('href="/contact','href="Contact.html')
@@ -25,6 +27,7 @@ function links(s){
 await writeFile('dist/FullStop.html',links(html))
 for(const page of ['Work','About','Contact','Privacy','Terms','Cookies']){
   const doc=(await source(page.toLowerCase()+'.html')).replace(/.*fonts.googleapis.com.*\n/,'')
+    .replaceAll('href="/vendor/','href="vendor/')
     .replaceAll('src="/','src="').replace('href="/style.css"','href="style.css"').replace('href="/mark.png"','href="mark.png"')
   await writeFile('dist/'+page+'.html',links(doc))
 }

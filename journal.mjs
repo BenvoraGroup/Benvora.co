@@ -26,7 +26,7 @@ export async function journal(path,items=published){
       <meta property="og:description" content="${escape(description)}">
       ${a?.image?'<meta property="og:image" content="'+escape(a.image)+'">':''}
       ${preview?'<meta name="robots" content="noindex,nofollow">':''}`)
-    .replace('<script defer src="/scroll.js"></script>',()=>'<style>'+css+'</style>')+
+    .replace('</head>',()=>'<style>'+css+'</style></head>')+
     '<main class="journal">'+body+'</main>'+
     template.slice(template.indexOf('<footer')),items)
 }

@@ -221,7 +221,7 @@ form p[role] {min-height:3em}
 
 
 /* Scroll stops sit outside the sticky scene so its transforms cannot move them. */
-html:has(main.home,main.page) {scroll-snap-type:y mandatory}
+html:has(main.home) {scroll-snap-type:y mandatory}
 /* Each chapter owns its full height, including the free scrolling space inside long sections. */
 .page>section {scroll-snap-align:center;scroll-snap-stop:always}
 .page>section:first-child {scroll-snap-align:start}

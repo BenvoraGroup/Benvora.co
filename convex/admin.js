@@ -35,6 +35,8 @@ export const save=internalMutation({
       await db.patch('articles',row._id,{published:false,revision:next})
       return {revision:next}
     }
+    // Journal supports plain text only. Retain output escaping as a second layer.
+    if([data.title,data.author,data.summary,data.label,data.alt,data.date,...data.paragraphs].some(value=>value && /<\/?[a-z!]|[\u0000-\u0008]/i.test(value)))return {error:'Use plain text only.'}
     if(!data.title.trim()||data.title.length>180||data.summary.length>500||JSON.stringify(data).length>80000)
       return {error:'Check the title, summary and article length.'}
     if(data.image&&!/^\/vendor\/[\w.-]+$/.test(data.image))return {error:'Choose a local cover or upload an image.'}

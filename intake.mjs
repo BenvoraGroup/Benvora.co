@@ -47,6 +47,7 @@ export async function intake(req,res,send=deliver){
       if(raw.length>20000)return reply(413,'Please shorten your message.')
     }
     const input=JSON.parse(raw)
+    if(input.website_url)return reply(400,"Invalid submission.")
     if(!projectTypes.has(input.project_type))return reply(400,'Choose a project type.')
     data={project_type:input.project_type}
     for(const [field,max] of Object.entries({name:100,email:254,project_description:4000})){

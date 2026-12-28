@@ -17,7 +17,10 @@ form.addEventListener('submit',async event=>{
     const response=await fetch('/api/intake',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify(Object.fromEntries(new FormData(form))),signal:AbortSignal.timeout(15000)})
     const result=await response.json()
-    if(response.status===201&&result.success)form.reset()
+    if(response.status===201&&result.success){
+      form.reset()
+      document.dispatchEvent(new Event('benvora:enquiry-success'))
+    }
     feedback.textContent=result.message
   }catch{
     feedback.textContent='We could not confirm delivery. Please try again or email hello@benvora.com.'

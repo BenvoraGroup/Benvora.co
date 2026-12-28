@@ -1,0 +1,9 @@
+{
+  "vendor/menu.png": "vendor/menu.webp",
+  "vendor/item.png": "vendor/item.webp",
+  "vendor/payment.png": "vendor/payment.webp",
+  "vendor/token.png": "vendor/token.webp",
+  "vendor/kaaty-pos.png": "vendor/kaaty-pos.webp",
+  "vendor/kaaty-kds.png": "vendor/kaaty-kds.webp",
+  "vendor/spark.png": "vendor/spark.webp"
+}

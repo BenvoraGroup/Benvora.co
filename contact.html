@@ -6,9 +6,8 @@
   <meta name="theme-color" content="#174A4C">
   <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible&amp;family=Newsreader&amp;display=swap">
   <title>Contact | Benvora</title>
-  <link rel="icon" href="/mark.png">
+  <link rel="icon" type="image/png" href="/vendor/white_logo.png">
   <link rel="stylesheet" href="/style.css">
-  <script defer src="/scroll.js"></script>
 </head>
 <body>
   <header>
@@ -21,7 +20,7 @@
   <main class="page"><section class="contact"><div><h1>Let's talk<span>.</span></h1>
 <p>Our team will reply with questions about your goals and suggest a first step.</p><a href="mailto:hello@benvora.com">hello@benvora.com <svg class="link-arrow" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
 <form method="post" action="/api/intake">
-<label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
+<input type="text" name="website_url" hidden tabindex="-1" autocomplete="off" aria-hidden="true"><label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
 <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
 <label>Project type<select name="project_type" required>
 <option value="">Choose a project type</option>

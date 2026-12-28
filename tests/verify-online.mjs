@@ -1,65 +1,122 @@
-import {buildSync} from 'esbuild'
 import assert from 'node:assert/strict'
-import {createRequire} from 'node:module'
-import {getFunctionName} from 'convex/server'
-import {articles} from '../articles.mjs'
+import { spawnSync } from 'node:child_process'
+import { createRequire } from 'node:module'
+import { existsSync, readFileSync, statSync } from 'node:fs'
+import { resolve, extname } from 'node:path'
+import { articles } from '../articles.mjs'
 const require=createRequire(import.meta.url)
 const {chromium}=require(process.env.PW_PATH||process.env.USERPROFILE+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright')
-function load(file){
-  const mod={exports:{}}
-  const out=buildSync({entryPoints:['convex/'+file+'.js'],bundle:true,platform:'node',format:'cjs',write:false})
-  new Function('module','require',out.outputFiles[0].text)(mod,require)
-  return mod.exports
+function build(mode,withPosts=false,ga='') {
+  const env={...process.env,BENVORA_JOURNAL_ENABLED:String(withPosts),BENVORA_PAGES_MODE:mode,BENVORA_GA4_ID:ga,
+    BENVORA_JOURNAL_APPROVED_SLUGS:withPosts?articles.map(a=>a.slug).join(','):''}
+  const args=withPosts?['--import','./tests/mock-journal-fetch.mjs','build-pages.mjs']:['build-pages.mjs']
+  const result=spawnSync(process.execPath,args,{env,encoding:'utf8'})
+  assert.equal(result.status,0,result.stderr)
 }
-const router=load('http').default,studio=load('studio')
-let row
-const db={query:()=>({unique:()=>row}),insert:(_,data)=>row=data,replace:(_,data)=>row=data,delete:()=>row=null}
-const call=(ref,args)=>{
-  const [group,fn]=getFunctionName(ref).split(':')
-  if(group==='admin'&&fn==='browse')return {page:[],isDone:true}
-  return studio[fn]._handler({db},args)
-}
-const ctx={runMutation:call,runQuery:call}
-const base='https://muzzy-7.github.io/soemthing/'
-const request=(path,key)=>router.lookup('/studio/'+path,'POST')[0]._handler(ctx,new Request('https://precious-grouse-682.convex.site/studio/'+path,{method:'POST',headers:{origin:new URL(base).origin,authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({action:'browse',args:{}})}))
-const issue=()=>studio.issueCode._handler(ctx,{})
-const code=await issue()
-assert.equal((await request('api',code)).status,401)
-const {session}=await (await request('login',code)).json()
-assert.ok(session)
-assert.equal((await request('login',code)).status,401)
-assert.equal((await request('api',session)).status,200)
-await request('logout',session)
-assert.equal((await request('api',session)).status,401)
-const expired=await issue()
-row.expires=0
-assert.equal((await request('login',expired)).status,401)
-const browser=await chromium.launch({channel:'chrome'})
-try{
- const p=await browser.newPage()
- p.setDefaultTimeout(6000)
- p.on('pageerror',e=>console.error(e.message))
- await p.route('**/*',async r=>{
-  const req=r.request(),url=new URL(req.url())
-  if(url.host==='muzzy-7.github.io')return r.fulfill({path:'pages-site/'+(url.pathname.slice(11)||'index.html')})
-  if(url.host.endsWith('.convex.cloud'))return r.fulfill({json:{status:'success',value:articles},headers:{'Access-Control-Allow-Origin':'*'}})
-  if(url.host.endsWith('.convex.site')){
-    const reply=await request(url.pathname.split('/').pop(),req.headers().authorization.slice(7))
-    return r.fulfill({json:await reply.json(),status:reply.status,headers:{'Access-Control-Allow-Origin':'*'}})
+const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try {
+  for(const mode of ['project','domain']) {
+    build(mode)
+    const prefix=mode==='project'?'/soemthing/':'/'
+    const base='https://audit.test'+prefix
+    assert.ok(!existsSync('pages-site/journal.html'))
+    assert.equal(existsSync('pages-site/CNAME'),false)
+    assert.match(readFileSync('pages-site/sitemap.xml','utf8'),/https:\/\/www\.benvora\.co\.in\//)
+    const page=await browser.newPage()
+    const errors=[]
+    page.on('pageerror',e=>errors.push(e.message))
+    let success=false
+    await page.route('**/*',async route=>{
+      const url=new URL(route.request().url())
+      if(url.hostname.endsWith('.convex.site'))
+        return route.fulfill({status:success?201:503,json:{success,message:success?'Thank you. Your enquiry has been received.':'Delivery unavailable.'}})
+      if(url.hostname!=='audit.test')return route.abort()
+      if(!url.pathname.startsWith(prefix))return route.fulfill({status:404,body:'Not found'})
+      const rel=decodeURIComponent(url.pathname.slice(prefix.length))||'index.html'
+      const file=resolve('pages-site',rel)
+      if(!file.startsWith(resolve('pages-site')+'\\')||!existsSync(file)||statSync(file).isDirectory())
+        return route.fulfill({status:404,body:'Not found'})
+      const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png',
+        '.webp':'image/webp','.jpg':'image/jpeg','.xml':'application/xml'}
+      return route.fulfill({path:file,contentType:types[extname(file)]||'application/octet-stream'})
+    })
+    for(const width of [390,1440]) {
+      await page.setViewportSize({width,height:850})
+      for(const name of ['index','work','about','contact','privacy','terms','cookies']) {
+        await page.goto(base+name+'.html',{waitUntil:'domcontentloaded'})
+        assert.equal(await page.locator('h1').count(),1,mode+' '+name)
+        assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),
+          'https://www.benvora.co.in/'+(name==='index'?'':name+'.html'))
+        assert.equal(await page.locator('meta[name=description]').count(),1)
+        assert.equal(await page.locator('script[src*=analytics]').count(),0)
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,mode+' '+name+' overflow')
+        const refs=await page.evaluate(()=>[...document.querySelectorAll('[href],[src]')]
+          .map(el=>el.href?.baseVal||el.getAttribute('href')||el.getAttribute('src'))
+          .filter(Boolean).map(value=>new URL(value,location.href).href)
+          .filter(value=>value.startsWith('https://audit.test/')))
+        for(const ref of refs) {
+          const path=new URL(ref).pathname
+          assert.ok(path.startsWith(prefix),name+' escapes base: '+ref)
+          const file=resolve('pages-site',decodeURIComponent(path.slice(prefix.length))||'index.html')
+          assert.ok(existsSync(file),name+' missing reference: '+ref)
+        }
+      }
+    }
+    await page.goto(base+'contact.html')
+    await page.keyboard.press('Tab')
+    assert.equal(await page.evaluate(()=>document.activeElement.tagName),'A')
+    await page.getByRole('navigation',{name:'Main'}).getByRole('link',{name:'Work'}).click()
+    assert.ok(page.url().endsWith('work.html'))
+    await page.getByRole('navigation',{name:'Main'}).getByRole('link',{name:"Let's talk"}).click()
+    await page.fill('[name=name]','Local test')
+    await page.fill('[name=email]','test@example.com')
+    await page.selectOption('[name=project_type]','Other')
+    await page.fill('textarea','Local test')
+    await page.click('form button')
+    await page.getByText('Delivery unavailable.').waitFor()
+    success=true
+    await page.click('form button')
+    await page.getByText('Thank you. Your enquiry has been received.').waitFor()
+    assert.equal(await page.inputValue('[name=name]'),'')
+    assert.deepEqual(errors,[])
+    await page.close()
+    build(mode,true)
+    for(const a of articles) {
+      const html=readFileSync('pages-site/journal/'+a.slug+'.html','utf8')
+      assert.ok(html.includes('Article'))
+      assert.ok(html.includes('<h1>'))
+    }
+    assert.ok(existsSync('pages-site/journal.html'))
+    console.log(mode+' build, static metadata, responsive pages, simulated form and Journal passed.')
   }
-  return r.fulfill({body:''})
- })
- await p.goto(base+'journal.html')
- await p.locator('.entry').first().click()
- await p.locator('article h1').waitFor()
- await p.goto(base+'admin/index.html')
- await p.fill('#code',await issue())
- await p.click('#login button')
- await p.locator('#create').waitFor()
- await p.click('#enquiries')
- await p.locator('#refresh').waitFor()
- await p.click('#logout')
- await p.click('#acceptAction')
- await p.locator('#login').waitFor()
- console.log('Online Journal, article, one-use login, expiry, editor, inbox and logout passed')
-}finally{await browser.close()}
+  build('domain',false,'G-TEST123456')
+  const consent=await browser.newPage()
+  let googleRequests=0
+  await consent.route('**/*',async route=>{
+    const url=new URL(route.request().url())
+    if(url.hostname==='www.googletagmanager.com'){
+      googleRequests++
+      return route.fulfill({body:'',contentType:'text/javascript'})
+    }
+    if(url.hostname!=='audit.test')return route.abort()
+    const file=resolve('pages-site',url.pathname.slice(1)||'index.html')
+    const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png'}
+    if(!existsSync(file))return route.fulfill({status:404})
+    return route.fulfill({path:file,contentType:types[extname(file)]||'application/octet-stream'})
+  })
+  await consent.goto('https://audit.test/contact.html')
+  await consent.getByRole('button',{name:'Decline'}).click()
+  assert.equal(googleRequests,0)
+  await consent.getByRole('button',{name:'Cookie choices'}).click()
+  await consent.getByRole('button',{name:'Allow analytics'}).click()
+  await consent.waitForFunction(()=>!!window.dataLayer)
+  await consent.evaluate(()=>document.dispatchEvent(new Event('benvora:enquiry-success')))
+  const events=await consent.evaluate(()=>window.dataLayer.map(x=>Array.from(x)))
+  assert.ok(events.some(x=>x[0]==='event'&&x[1]==='enquiry_success'))
+  assert.ok(!JSON.stringify(events).includes('test@example.com'))
+  await consent.close()
+  console.log('Optional analytics consent and event checks passed with a mock Google script.')
+} finally {
+  await browser.close()
+  build('project')
+}

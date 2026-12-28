@@ -13,6 +13,7 @@ export const submitPublic=internalMutation({
   handler:async({db},data)=>{
     const since=Date.now()-60000
     const recent=await db.query('enquiries').withIndex('by_email',q=>q.eq('email',data.email).gte('_creationTime',since)).take(3)
+    if(recent.some(row=>row.project_description===data.project_description && row.project_type===data.project_type))return false
     if(recent.length>=3)return false
     const total=await db.query('enquiries').withIndex('by_creation_time',q=>q.gte('_creationTime',since)).take(40)
     if(total.length>=40)return false

@@ -4,7 +4,7 @@ import {extname} from 'node:path'
 import {intake,inbox} from './intake.mjs'
 import {journal, withJournal} from './journal.mjs'
 import {getArticles} from './backend.mjs'
-import {makeAdmin} from './admin.mjs'
+
 import {fileURLToPath} from 'node:url'
 import {resolve} from 'node:path'
 import {spawn} from 'node:child_process'
@@ -27,10 +27,10 @@ if(process.argv[2]==='build'){
   const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2'}
   const pages=new Map([['/','index.html'],['/privacy','privacy.html'],['/terms','terms.html'],['/cookies','cookies.html'],['/work','work.html'],['/about','about.html'],['/contact','contact.html']])
   const port=Number(process.env.PORT||5208)
-  const admin=process.env.BENVORA_ADMIN==='1'&&process.env.BENVORA_ADMIN_KEY&&makeAdmin(process.env.BENVORA_ADMIN_KEY,process.env.CONVEX_SITE_URL)
+
   server=createServer(async(req,res)=>{
     const path=req.url.split('?')[0].replace(/\/$/,'')||'/'
-    if(admin&&(path==='/admin'||path.startsWith('/admin/')))return admin(req,res,path)
+
     if(['GET','HEAD'].includes(req.method) && path.startsWith('/journal')){
       let page
       try{page=await journal(path,await getArticles())}

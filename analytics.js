@@ -1,7 +1,10 @@
 'use strict'
 
 // Load the container once, after the visitor has allowed analytics.
-const containerId='GTM-KZWSQC5Z'
+const analyticsConfig=Object.freeze({
+  containerId:'GTM-KZWSQC5Z',
+  measurementId:'G-TLH8PYJ63N'
+})
 const key='benvora-analytics-consent'
 let enabled=false
 const read=()=>{try{return localStorage.getItem(key)}catch{return null}}
@@ -11,12 +14,14 @@ function start(){
   if(enabled)return
   enabled=true
   window.dataLayer=window.dataLayer||[]
+  // Make the intended destination available to GTM without loading GA4 twice.
+  window.dataLayer.push({benvora_ga4_measurement_id:analyticsConfig.measurementId})
   window.gtag=window.gtag||function(){window.dataLayer.push(arguments)}
   window.gtag('js',new Date())
   window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'})
   const script=document.createElement('script')
   script.async=true
-  script.src='https://www.googletagmanager.com/gtm.js?id='+containerId
+  script.src='https://www.googletagmanager.com/gtm.js?id='+analyticsConfig.containerId
   document.head.append(script)
 }
 function track(name){

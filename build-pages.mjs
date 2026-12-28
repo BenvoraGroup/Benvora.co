@@ -80,12 +80,8 @@ for (const asset of ['style.css','main.js','city.js','motion.js','scroll.js','in
 await write('contact.js',(await read('contact.js'))
   .replace("'/api/intake'",JSON.stringify(convexSite+'/public/enquiries')))
 const imageMap = JSON.parse(await read('image-map.json'))
-const measurementId = process.env.BENVORA_GA4_ID || ''
-if (measurementId && !/^G-[A-Z0-9]+$/.test(measurementId)) throw Error('Invalid GA4 measurement ID')
-if (measurementId) {
-  await cp(join(root,'analytics.js'),join(out,'analytics.js'))
-  await write('analytics-config.js','export const measurementId='+JSON.stringify(measurementId)+';\n')
-}
+// The container owns analytics configuration, preventing duplicate GA4 loads.
+await cp(join(root,'analytics.js'),join(out,'analytics.js'))
 const routes = new Map([['/', 'index.html'], ...Object.keys(pages).filter(p => p !== 'index').map(p => ['/'+p,p+'.html'])])
 if (articles.length) {
   routes.set('/journal','journal.html')
@@ -127,14 +123,15 @@ function decorate(html, file, title, description, article) {
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
 </head>`)
-  if (measurementId) html = html.replace('</head>','<script type="module" src="/analytics.js"></script></head>')
+  // Consent is checked by the module before any Google tag request.
+  html = html.replace('<head>','<head><script type="module" src="/analytics.js"></script>')
   if (file === 'contact.html') html = html.replace('<form method="post" action="/api/intake">',
     '<form method="post" action="/api/intake"><noscript><p>Enable JavaScript to send an enquiry, or email hello@benvora.com.</p><style>form button[type=submit]{display:none}</style></noscript>')
   if (articles.length) html = html.replace(/(<nav aria-label="(?:Main|Pages)">[\s\S]*?About<\/a>)/g, '$1<a href="/journal">Journal</a>')
   html = html.replace(/(href|src)="([^"]*)"/g, (_, attr, target) => attr+'="'+local(target,file)+'"')
     .replaceAll('"/vendor/three.module.min.js"', '"'+local('/vendor/three.module.min.js',file)+'"')
   // Relative asset paths also keep the Three.js import graph under the project prefix.
-  return protect(html,Boolean(measurementId),convexSite)
+  return protect(html,true,convexSite)
 }
 for (const [page, [title, description]] of Object.entries(pages)) {
   await write(page+'.html', decorate(await read(page+'.html'),page+'.html',title,description))

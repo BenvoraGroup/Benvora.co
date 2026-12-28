@@ -48,7 +48,7 @@ try {
         assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),
           'https://www.benvora.co.in/'+(name==='index'?'':name+'.html'))
         assert.equal(await page.locator('meta[name=description]').count(),1)
-        assert.equal(await page.locator('script[src*=analytics]').count(),0)
+        assert.equal(await page.locator('script[src*=analytics]').count(),1)
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,mode+' '+name+' overflow')
         const refs=await page.evaluate(()=>[...document.querySelectorAll('[href],[src]')]
           .map(el=>el.href?.baseVal||el.getAttribute('href')||el.getAttribute('src'))
@@ -111,8 +111,8 @@ try {
   await consent.getByRole('button',{name:'Allow analytics'}).click()
   await consent.waitForFunction(()=>!!window.dataLayer)
   await consent.evaluate(()=>document.dispatchEvent(new Event('benvora:enquiry-success')))
-  const events=await consent.evaluate(()=>window.dataLayer.map(x=>Array.from(x)))
-  assert.ok(events.some(x=>x[0]==='event'&&x[1]==='enquiry_success'))
+  const events=await consent.evaluate(()=>window.dataLayer.map(x=>Array.isArray(x)||typeof x?.length==='number'?Array.from(x):x))
+  assert.ok(events.some(x=>x.event==='enquiry_success'))
   assert.ok(!JSON.stringify(events).includes('test@example.com'))
   await consent.close()
   console.log('Optional analytics consent and event checks passed with a mock Google script.')
